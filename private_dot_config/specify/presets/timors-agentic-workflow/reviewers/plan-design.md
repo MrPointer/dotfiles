@@ -10,7 +10,9 @@
 Independently assess whether the current plan is technically coherent and complete:
 verified current state, architecture, boundaries, contracts, flows, state,
 failure behavior, compatibility/migration, risks, verification, and Feature
-Definition alignment. Check that durable decisions are in `plan.md`, not only
+Definition alignment. Verify that every new check the plan defines has a recorded
+trial-run result against the current target, or a named risk with a planned
+first-run point; a missing one is blocking. Check that durable decisions are in `plan.md`, not only
 supporting workspaces. Return an attributable complete current-state round with
 reviewed paths, trigger, scope, semantic blocking/concern findings, and verdict.
 A passing verdict never implies Design Acceptance.

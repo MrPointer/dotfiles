@@ -8,7 +8,7 @@ overview, a reviewed execution package, explicit human approval, and delegated
 implementation in isolated worktrees through Markdown contracts. The preset is
 provider-neutral: it defines command and artifact contracts, while the active
 coding integration supplies concrete workers, models, skills, and permissions.
-Its preset version is `0.5.0`; it supports Spec Kit `>=0.12.11` without an
+Its preset version is `0.6.0`; it supports Spec Kit `>=0.12.11` without an
 upper support boundary.
 
 ## Source, Installation, And Activation Boundaries
@@ -104,7 +104,8 @@ pass, so the human reads the final shape before Design Acceptance. The overview
 names the plan Revision it reflects, restates the Feature Definition intent,
 explains only what the human needs to accept or reject the design, and lists
 every other topic under Not Covered Here with a pointer into `plan.md`. The
-writer never adds, changes, or settles a decision; a change of mind becomes a
+writer never adds, changes, or settles a decision, but names each decision's main
+alternative and why it lost, taken from `plan.md`; a change of mind becomes a
 `plan.md` decision and the overview is regenerated. No phase reads the overview
 as input. The writer packet in `writers/plan-overview.md` owns the overview
 contract.
@@ -153,16 +154,23 @@ lock, a material Feature Definition or plan change marks Design Acceptance
 `Stale`, returns authorization to `pending`, and makes affected review pointers
 pending, so no gate stays valid for changed content.
 
+Two narrow exceptions follow the lock: small amendments approved during
+execution, and a dated note after delivery, may each append to the `plan.md`
+Amendments section. The [execution lifecycle][execution] defines both.
+
 This split keeps provider- and machine-specific details out of tracked planning
 artifacts while preserving a reviewable package and approval record.
 
 ## Planning And Review Flow
 
-Planning grounds repository reality before it designs, writes `plan.md`, and
-generates the first overview. Task generation reads the accepted plan and creates
+Planning grounds repository reality before it designs, writes `plan.md`, trial-runs
+each new check the plan defines against the current target, and generates the
+first overview. Task generation reads the accepted plan and creates
 `tasks.md` and its indexed `subplans/` together. Before review, it applies every
 closed-schema and structural check in the task-planning reference; a failure
-blocks review and authorization.
+blocks review and authorization. The Execution Handoff carries a delivery design
+fitted to the repository's merge method, and `tasks-executability` also checks
+that design and that acceptance preconditions hold on the base commit.
 
 Independent review runs inside two phases, not a separate command. Each producing
 phase dispatches fresh-context reviewers that do not modify the artifacts they
@@ -196,7 +204,10 @@ and the recorded human approval authorizes it.
 
 Before mutation, implementation requires a Ready `spec.md`, an accepted current
 plan Revision, a reviewed and approved package, and a clean, named active branch.
-It resolves and pins the repository's signing policy, then creates `progress.md`,
+It resolves and pins the repository's signing policy, then runs a read-only
+environment check of the tools and access that packets and delivery need. A
+missing `required` condition blocks as one batch before any packet starts; a
+missing `optional` one is recorded and its workaround used. Only then does it create `progress.md`,
 which pins the active branch, its starting commit, and the protected baseline of
 every tracked feature-directory file.
 
@@ -216,11 +227,23 @@ the protected baseline. It then integrates packets in approved topological order
 rebase, build a separately inspectable squash candidate, verify it, and
 fast-forward the active branch by exactly one policy-compliant commit per packet.
 A consumer becomes ready only after its producer's final commit and contract
-evidence are recorded. Nothing is pushed.
+evidence are recorded.
+
+A conflict found during execution that meets the small-amendment criteria is
+proposed in the normal blocker batch and, once the user approves it, recorded in
+`progress.md` and appended to `plan.md` in one commit after the last packet
+integrates. Any other conflict is large and returns to its owning phase.
 
 After all packets are done, aggregate verification and an independent
 most-capable `component-docs` review gate completion. Bounded in-scope repairs
 land as corrective commits; new scope returns to its owning phase.
+
+Delivery follows the review. Per the `tasks.md` delivery design, the coordinator
+may push branches it created and open draft PRs; marking ready, auto-merge, and
+merging stay with the user. Multi-PR delivery stops after each draft PR until the
+user resumes the run. Delivery state lives in `progress.md`. The package is `complete` once the last
+draft PR is open; review feedback on a draft PR afterward is handled by corrective
+commits, and a small design change adds a dated `plan.md` amendment.
 
 ## Provider-Neutral Runtime Binding
 

@@ -17,8 +17,10 @@ provision a worker or perform a suitability probe; the first invocation is real
 work. Record the concrete binding in runtime evidence, never in a tracked artifact.
 
 Runtime Considerations are anticipated network, local tool, nested-dispatch,
-cache, or similar conditions. They are planning context only: neither access grants
-nor worker requirements or eligibility gates. During real work, attempt a
+cache, or similar conditions. Each is labeled `required` or `optional`; an `optional`
+one names a workaround. They grant no access and are not eligibility gates for binding; the
+implement environment check in `references/execution-lifecycle.md` verifies them
+before any packet starts. A condition that fails during real work: attempt a
 requirement-preserving in-scope alternative if a condition is unavailable. Return
 the condition, whether/how attempted, concrete permission or environment failure,
 alternative, and residual verification limitation. Block only when no alternative

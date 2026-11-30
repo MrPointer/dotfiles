@@ -22,7 +22,8 @@ project copy is runtime policy; commands do not consult the global distribution
 source or alter installed files.
 
 Material Feature Definition writes are forbidden after the initial progress lock
-or completion. Before an otherwise permitted material definition write, mark a
+or completion. Appending to the dated Amendments section of `plan.md` is permitted
+after the lock only as `references/execution-lifecycle.md` defines. Before an otherwise permitted material definition write, mark a
 current Accepted or Rejected Design Acceptance Stale while preserving decision
 provenance; Pending remains Pending. Return authorization to `pending` and make
 existing plan and task review pointers pending with no applicable round. Before a

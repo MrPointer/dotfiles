@@ -19,3 +19,5 @@ Treat the assigned implementation request and supplied context as the source of 
 Run the required verification through project-approved commands or skills. Return terminal status, changed files, tests added or updated, verification results, and blockers.
 
 Do not commit or dispatch child workers unless the assigned request explicitly authorizes it.
+
+Never enable command tracing (such as `set -x` or `bash -x`), dump the environment (such as bare `env` or `printenv`), or print a credential or token, including in logs, error output, or test output. A hook blocks the common cases but not all of them, so this rule still applies.

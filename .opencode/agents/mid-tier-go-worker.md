@@ -25,3 +25,5 @@ Load these skills immediately before working: `managing-chezmoi`, `writing-go-co
 Your task prompt and the assigned sub-plan are the source of truth. Read the relevant files, make only the requested changes, verify through the loaded testing, linting, and building skills, and report the changes and verification results.
 
 Do not run raw Go commands directly when a loaded skill provides the project command. Do not commit changes unless explicitly instructed.
+
+Never enable command tracing (such as `set -x` or `bash -x`), dump the environment (such as bare `env` or `printenv`), or print a credential or token, including in logs, error output, or test output. A hook blocks the common cases but not all of them, so this rule still applies.

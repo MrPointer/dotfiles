@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Register global reminder hooks without owning Codex's hooks file. Existing
-# hooks and unrelated configuration remain unchanged.
+# Register global reminder hooks and the Bash secret-leak guard without owning
+# Codex's hooks file. Existing hooks and unrelated configuration remain
+# unchanged.
 
 CONFIG_DIR="$HOME/.codex"
 CONFIG_FILE="$CONFIG_DIR/hooks.json"
@@ -12,6 +13,8 @@ HOOK_COMMANDS=(
   '"$HOME/.codex/hooks/reinforce-strict-output-style.sh"'
   '"$HOME/.codex/hooks/reinforce-git-consent.sh"'
 )
+# shellcheck disable=SC2016
+GUARD_COMMAND='"$HOME/.codex/hooks/block-secret-leak.sh"'
 
 if ! command -v codex &>/dev/null; then
   exit 0
@@ -41,6 +44,18 @@ if [[ -f "$CONFIG_FILE" ]]; then
           else
             true
           end
+        ) and
+        (
+          if (.hooks | has("PreToolUse")) then
+            (.hooks.PreToolUse | type == "array") and
+            all(
+              .hooks.PreToolUse[];
+              type == "object" and
+              ((has("hooks") | not) or (.hooks | type == "array"))
+            )
+          else
+            true
+          end
         )
       else
         true
@@ -51,9 +66,19 @@ if [[ -f "$CONFIG_FILE" ]]; then
     exit 1
   fi
 
-  if jq -e --args '
+  if jq -e --arg guard "$GUARD_COMMAND" --args '
     . as $root |
     $ARGS.positional as $commands |
+    ([
+      $root.hooks.PreToolUse[]?
+      | select(.matcher == "Bash")
+      | .hooks[]?
+      | select(. == {type: "command", command: $guard, timeout: 5})
+    ] | length) == 1 and
+    ([
+      $root.hooks.PreToolUse[]?.hooks[]?
+      | select(.type == "command" and .command == $guard)
+    ] | length) == 1 and
     all(
       $commands[];
       . as $command |
@@ -83,6 +108,17 @@ merge_filter='
 
   $ARGS.positional as $commands |
   .hooks //= {} |
+  .hooks.PreToolUse //= [] |
+  .hooks.PreToolUse |= (
+    map(
+      if ((.hooks // []) | any(.[]; .type == "command" and .command == $guard)) then
+        .hooks |= map(select((.type == "command" and .command == $guard) | not)) |
+        if (.hooks | length) == 0 then empty else . end
+      else
+        .
+      end
+    ) + [{matcher: "Bash", hooks: [{type: "command", command: $guard, timeout: 5}]}]
+  ) |
   .hooks.UserPromptSubmit //= [] |
   .hooks.UserPromptSubmit |= (
     map(
@@ -100,7 +136,7 @@ merge_filter='
 '
 
 if [[ -f "$CONFIG_FILE" ]]; then
-  jq --args "$merge_filter" "${HOOK_COMMANDS[@]}" <"$CONFIG_FILE" >"$tmp"
+  jq --arg guard "$GUARD_COMMAND" --args "$merge_filter" "${HOOK_COMMANDS[@]}" <"$CONFIG_FILE" >"$tmp"
 
   if chmod --reference="$CONFIG_FILE" "$tmp" 2>/dev/null; then
     :
@@ -108,7 +144,7 @@ if [[ -f "$CONFIG_FILE" ]]; then
     chmod "$(stat -f '%Lp' "$CONFIG_FILE")" "$tmp"
   fi
 else
-  jq -n --args "$merge_filter" "${HOOK_COMMANDS[@]}" >"$tmp"
+  jq -n --arg guard "$GUARD_COMMAND" --args "$merge_filter" "${HOOK_COMMANDS[@]}" >"$tmp"
 fi
 
 mv "$tmp" "$CONFIG_FILE"

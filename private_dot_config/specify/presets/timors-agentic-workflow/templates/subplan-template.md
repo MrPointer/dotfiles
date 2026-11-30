@@ -44,7 +44,7 @@ contracts:
 
 ## Runtime Considerations
 
-[Anticipated conditions only; they are not access grants, eligibility rules, or gates.]
+[Anticipated conditions, each labeled `required` or `optional`; an `optional` one names its workaround. They grant no access and do not affect worker eligibility; the implement environment check verifies them.]
 
 ## Acceptance and Verification
 

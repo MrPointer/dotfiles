@@ -59,3 +59,7 @@ This is a human projection; frontmatter alone schedules.
 
 - **Component Documentation Review**: required | not-applicable
 - **Paths or Reason**: [Relevant paths or substantive skip reason.]
+- **Merge Method**: [Repository merge method and where it was read.]
+- **Delivery**: [Per PR: packets contained, branch, base, order.]
+- **Evidence Tests**: [One evidence test per distinct behavior.]
+- **Base-Commit Preconditions**: [Each acceptance precondition: holds on base commit, or pre-existing failure with owner.]

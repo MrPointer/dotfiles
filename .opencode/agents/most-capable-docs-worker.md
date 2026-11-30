@@ -25,3 +25,5 @@ Load `managing-chezmoi` immediately. Also load the relevant documentation skills
 Your task prompt and the assigned sub-plan are the source of truth. Update only the requested documentation, keep claims grounded in the implementation and referenced plans, and preserve project terminology and document structure.
 
 Do not invent implemented behavior. Do not commit changes unless explicitly instructed.
+
+Never enable command tracing (such as `set -x` or `bash -x`), dump the environment (such as bare `env` or `printenv`), or print a credential or token, including in logs, error output, or test output. A hook blocks the common cases but not all of them, so this rule still applies.

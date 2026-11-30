@@ -25,7 +25,8 @@ Use `.specify/presets/timors-agentic-workflow/templates/tasks-template.md`, `.sp
 2. Apply every closed-schema and structural check in `.specify/presets/timors-agentic-workflow/references/task-planning.md`:
    canonical identity resolution, ordered path-only DAG, ledger projection,
    predecessor-table agreement, ownership and concurrency, four-mode testing,
-   producer body/frontmatter one-to-one agreement, consumer joins, and handoff.
+   producer body/frontmatter one-to-one agreement, consumer joins, and handoff
+   including the merge-method delivery design.
    Missing, unknown, ambiguous, escaping, unmatched, or contradictory data blocks
    review and authorization; do not infer or migrate it.
 3. Add a final documentation packet only under

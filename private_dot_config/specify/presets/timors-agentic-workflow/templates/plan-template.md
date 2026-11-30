@@ -8,7 +8,7 @@
 
 ## Verified Current State
 
-[Verified facts, constraints, and source attribution.]
+[Verified facts, constraints, source attribution, and trial-run results for each new check.]
 
 ## Design Decisions
 

@@ -19,6 +19,13 @@ Only Accepted whose Applies To Revision equals current Revision permits task
 planning. A material plan change increments Revision and, before writing, makes
 Accepted or Rejected acceptance Stale; Pending stays Pending. Editorial changes
 retain Revision and acceptance. Refuse a material write after the progress lock.
+The sole exception is appending to the dated Amendments section of `plan.md` under
+`references/execution-lifecycle.md`; it is not a material change.
+
+Before design review, run once against the current target every new check the
+plan defines (validator, pass criterion, lint gate) and record each result in the
+plan's Verified Current State. A check that cannot run before its own
+implementation exists is recorded as a named risk with a planned first-run point.
 
 The Review Record has fixed `plan_design`, `plan_clarity`, and
 `plan_overview_fidelity` records, each with
