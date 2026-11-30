@@ -12,7 +12,14 @@ Independently check all requirements in `references/task-planning.md` and
 DAG/direct-predecessor agreement and classifications; ownership/concurrent
 overlap; producer heading shape/body agreement; exact consume resolution and
 genuine direct-predecessor join; tier/skills; four-mode basis; acceptance,
-verification, output evidence, and handoff. Missing, duplicate, extra, escaping,
+verification, output evidence, and handoff. Also check: every Runtime
+Consideration is labeled `required` or `optional`, and every `optional` one names a workable
+workaround; the
+Execution Handoff delivery part lists each PR's packets, branch, base, and order
+and fits the recorded merge method; every acceptance precondition holds on the
+base commit or is recorded as a pre-existing failure with an owner; and the
+handoff lists one evidence test per distinct behavior, flagging any test that
+proves an already-covered behavior again. Missing, duplicate, extra, escaping,
 ambiguous, mismatched, unjoined, or misclassified required data is blocking. So are
 unsupported mode, inadequate basis, existing coverage that does not prove
 acceptance, or not-applicable without substantial out-of-scope barrier. Return an

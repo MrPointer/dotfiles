@@ -36,7 +36,9 @@ constitution is optional governance input. `plan.md` is the sole normative plan;
 3. Write a self-contained plan that restates every durable decision needed by task
    planning. Classify changes before writing, apply Revision, acceptance, and
    review-pointer transitions exactly as `.specify/presets/timors-agentic-workflow/references/plan-lifecycle.md` requires,
-   and refuse a material change after the package lock.
+   and refuse a material change after the package lock. Trial-run each new check
+   the plan defines and record the results as that reference requires, before any
+   review.
 4. Bind the writer under
    `.specify/presets/timors-agentic-workflow/references/model-and-worker-selection.md`
    and have it generate `plan-overview.md` for the current Revision. Present it to

@@ -12,7 +12,9 @@ non-blocking for the current Revision. Independently determine whether
 `plan-overview.md` faithfully reflects the current `plan.md`: the header names
 the current Revision; the intent restatement agrees with `spec.md`; no statement
 contradicts, bends, or adds to a `plan.md` decision; and every titled Design
-Decision is explained in the body or named in Not Covered Here. A one-line Not
+Decision is explained in the body or named in Not Covered Here; every Design
+Decision explained in the body names its main alternative and why it lost, and
+that alternative and trade-off agree with `plan.md` Alternatives and Risks. A one-line Not
 Covered Here entry fully satisfies coverage. Do not flag the overview as too
 short, ask to move a listed item into the body, or raise plan design or clarity
 issues those roles own. When `plan.md` itself prevents a faithful overview,

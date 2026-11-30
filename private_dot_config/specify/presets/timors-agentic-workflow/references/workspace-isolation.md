@@ -5,7 +5,8 @@ only selected packet-owned implementation or documentation paths outside protect
 feature directory. Only the coordinator advances the explicit active target.
 Workers never alter protected planning files, rewrite prerequisite history, merge
 unrelated work, push, stash, reset, revert, rewrite, or auto-commit unrelated
-files. Retain blocked or unresolved branches/worktrees and evidence.
+files. Only the coordinator delivers, under `references/execution-lifecycle.md`.
+Retain blocked or unresolved branches/worktrees and evidence.
 
 Before dispatch, resume, result acceptance, rebase, squash, amend, corrective
 commit, or integration, resolve signing policy against repository-controlled

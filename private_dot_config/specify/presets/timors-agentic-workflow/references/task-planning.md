@@ -92,6 +92,22 @@ fully embodied and verifiable in integrated repository state requires this join.
 Derive consumer coverage by scanning all consumes. Missing, duplicate, ambiguous,
 misclassified, or unjoined output blocks; routing never creates an implicit edge.
 
+Runtime Considerations label each condition `required` or `optional`; an
+`optional` one names a workable workaround; a `required` one names none. The implement
+environment check consumes these labels.
+
+Execution Handoff has a required delivery part. Task planning reads the
+repository's merge method (for example from hosted repository settings), records
+it, and designs delivery to fit it. The part lists each PR with the packets it
+contains, its branch, its base, and its order. With squash merges, each PR has its
+own branch built from the default branch after the previous PR merges, never
+stacked commits on one branch. Handoff lists one evidence test per distinct
+behavior, not one per example.
+
+Review confirms every acceptance precondition (for example, "lint exits 0") holds
+on the base commit, or records it as a pre-existing failure with an owner. These
+are base-commit preconditions.
+
 Task review pointer round is `null` or `RNN`; status is `pending`, `reviewed`,
 `retained`, or `recovery-required`; verdict is `pending`, `passed`,
 `passed-with-concerns`, or `blocking`; authorization is `pending`, `approved`, or

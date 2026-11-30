@@ -42,7 +42,15 @@ Record an explicit empty entry when no listed condition affected a packet.
 
 ## Blockers and Recovery
 
-[Collected blocker batches, known-start recovery evidence, abandonment, and decisions.]
+[Collected blocker batches, known-start recovery evidence, abandonment, decisions, and approved small amendments.]
+
+## Delivery
+
+| PR | Branch | Base | Packets | PR Reference | State | Last Pushed Commit |
+|---|---|---|---|---|---|---|
+
+Record environment-check gaps in Runtime Consideration Evidence and approved
+amendment decisions in Blockers and Recovery.
 
 ## Final Verification
 

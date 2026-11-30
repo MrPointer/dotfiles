@@ -21,7 +21,9 @@ when required, `.specify/presets/timors-agentic-workflow/reviewers/component-doc
 
 1. Perform the concrete phase checks in `.specify/presets/timors-agentic-workflow/references/execution-lifecycle.md`; do
    not redesign the approved package. Resolve, pin, and later refresh signing
-   policy exactly under `.specify/presets/timors-agentic-workflow/references/workspace-isolation.md`. Add the exact local
+   policy exactly under `.specify/presets/timors-agentic-workflow/references/workspace-isolation.md`. Run the
+   environment check in the execution lifecycle; a missing `required` condition
+   blocks before any progress exists. Add the exact local
    progress path to `.git/info/exclude` after clean preflight, then create initial
    progress from its template. Creation is the lock event and records active branch,
    starting commit, complete protected baseline, and policy evidence.
@@ -45,9 +47,14 @@ when required, `.specify/presets/timors-agentic-workflow/reviewers/component-doc
    commit. Use Worktrunk only after its required non-mutating capability proof;
    otherwise use the plain-Git fallback. Record final commit and contract output
    evidence before a consumer is ready.
-5. After all packets are done, run aggregate verification and the required
+5. After all packets are done, commit any approved small amendments to `plan.md`
+   under the execution lifecycle, then run aggregate verification and the required
    independent component-documentation review. Correct only bounded in-scope work
    with a policy-compliant corrective commit, then rerun affected gates. New scope,
-   design, contract, or acceptance exceptions return to their owning phase. Report
-   every test mode, verification outcome, runtime condition, alternative, residual
-   limitation, final commit, blocker, and final status; do not push.
+   design, contract, or acceptance exceptions, and any conflict that is not a small
+   amendment, return to their owning phase.
+6. Deliver per the tasks.md delivery design under the execution lifecycle: push
+   only branches this run created and open draft PRs; never mark ready, enable
+   auto-merge, or merge. Report every test mode, verification outcome, runtime
+   condition, alternative, residual limitation, final commit, delivery state,
+   blocker, and final status.
