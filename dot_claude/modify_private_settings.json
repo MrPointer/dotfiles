@@ -4,7 +4,8 @@
 # Claude Code owns this file and writes to it (theme, model, permissions, its
 # own hooks). chezmoi must not clobber it. This script receives the current
 # target contents on stdin and prints the desired contents on stdout, so it
-# only ever ensures our UserPromptSubmit hooks and leaves every other key alone.
+# only ever ensures our UserPromptSubmit hooks and our Bash PreToolUse guard and
+# leaves every other key alone.
 #
 # It is idempotent: a hook of ours that is already registered stays where it
 # is, and only missing ones are appended. Extra copies of our hooks are removed
@@ -15,6 +16,7 @@ hook_cmds=(
   "$HOME/.claude/hooks/reinforce-strict-output-style.sh"
   "$HOME/.claude/hooks/reinforce-git-consent.sh"
 )
+guard_cmd="$HOME/.claude/hooks/block-secret-leak.sh"
 
 current="$(cat)"
 [ -z "$current" ] && current='{}'
@@ -39,4 +41,16 @@ printf '%s' "$current" | jq --args '
     | .out + [$cmds[] | select(. as $c | $seen | index($c) == null)
         | {hooks: [{type: "command", command: .}]}]
   )
-' "${hook_cmds[@]}"
+' "${hook_cmds[@]}" | jq --arg cmd "$guard_cmd" '
+  def ours: .command == $cmd;
+  .hooks.PreToolUse = (
+    (.hooks.PreToolUse // []) as $groups
+    | if ([$groups[] | (.hooks // [])[] | select(ours)] | length) == 1 then $groups
+      else
+        [$groups[]
+          | if (.hooks // []) | any(ours) then .hooks |= map(select(ours | not)) else . end
+          | select((has("hooks") | not) or (.hooks | length) > 0)]
+        + [{matcher: "Bash", hooks: [{type: "command", command: $cmd}]}]
+      end
+  )
+'
