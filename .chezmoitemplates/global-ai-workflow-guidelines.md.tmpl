@@ -27,6 +27,12 @@
 - A request to commit does not include pushing. A push always needs its own request.
 - A request to create a pull request on a branch that has not been pushed yet allows exactly one push, to publish the
   branch for that pull request. Later pushes to the branch need a new request.
+- Exception: a Spec Kit run whose `tasks.md` records `authorization: approved` (the Implementation Authorization) counts
+  as the user's request for the run's commits, for pushing branches the run created, and for opening **draft** pull
+  requests, including fix pushes when the user later returns with review feedback on those pull requests. Never push the
+  default branch. Force-push only with `--force-with-lease`, and only to branches the run created. Never mark a pull
+  request ready for review, enable auto-merge, or merge; those stay with the user. Outside such a run, the other rules
+  apply unchanged.
 - For `git diff`, disable external diff tools, text conversion, paging, and color. Keep RTK filtering enabled: `rtk git
   --no-pager diff --no-ext-diff --no-textconv --no-color ...`. When complete patch content is required, or filtering omits
   needed details, use `rtk proxy git --no-pager diff --no-ext-diff --no-textconv --no-color ...`.
