@@ -214,8 +214,10 @@ if [[ -n "$fzf_path" ]]; then
 
   export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
   # Use pre-generated .fzf.zsh instead of dynamic command substitution;
-  # fzf key-bindings need a terminal (zle), so skip when stdin is not a tty
-  [[ -f ~/.fzf.zsh && -t 0 ]] && source ~/.fzf.zsh
+  # fzf key-bindings need a terminal, so skip when the shell has none; check
+  # $TTY rather than -t 0 because the p10k instant prompt redirects stdin
+  # during startup
+  [[ -f ~/.fzf.zsh && -n $TTY ]] && source ~/.fzf.zsh
 fi
 unset fzf_path
 
