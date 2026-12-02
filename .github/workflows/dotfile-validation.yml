@@ -1,9 +1,12 @@
 name: Dotfile Validation
 
-# Reusable workflow called by Installer CI. Each job prepares a clean home with
-# `dotfiles-installer install --prepare-only`, applies the checked-out
-# pull-request merge commit with chezmoi, and checks the pass criteria in
-# .github/scripts/validate-dotfiles.sh.
+# Reusable workflow called by Installer CI. Each job validates one platform and
+# profile in two phases that share a single clean home. Phase one prepares the
+# home with `dotfiles-installer install --prepare-only`, applies the checked-out
+# pull-request merge commit with chezmoi, and checks the "bare" pass criteria in
+# .github/scripts/validate-dotfiles.sh. Phase two re-runs the installer with
+# `--install-tools` on that same home and checks the "with-tools" criteria. The
+# second phase runs even when the first fails so both results are reported.
 on:
   workflow_call:
     inputs:
@@ -19,7 +22,7 @@ permissions: {}
 
 jobs:
   validate:
-    name: Validate (${{ matrix.platform }}, ${{ matrix.profile }}, ${{ matrix.variant }})
+    name: Validate (${{ matrix.platform }}, ${{ matrix.profile }})
     strategy:
       fail-fast: false
       matrix:
@@ -27,51 +30,22 @@ jobs:
           - platform: ubuntu
             os: ubuntu-latest
             profile: personal
-            variant: bare
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only
+            profile-flags: ""
           - platform: ubuntu
             os: ubuntu-latest
             profile: work
-            variant: bare
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only --work-env
-          - platform: ubuntu
-            os: ubuntu-latest
-            profile: personal
-            variant: with-tools
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only --install-tools
-          - platform: ubuntu
-            os: ubuntu-latest
-            profile: work
-            variant: with-tools
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only --install-tools --work-env
+            profile-flags: --work-env
           - platform: macos
             os: macos-latest
             profile: personal
-            variant: bare
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only
-          - platform: macos
-            os: macos-latest
-            profile: work
-            variant: bare
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only --work-env
-          - platform: macos
-            os: macos-latest
-            profile: personal
-            variant: with-tools
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only --install-tools
-          - platform: macos
-            os: macos-latest
-            profile: work
-            variant: with-tools
-            prepare-flags: --non-interactive --plain --install-prerequisites --prepare-only --install-tools --work-env
+            profile-flags: ""
 
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     permissions:
       contents: read
     env:
-      PREPARE_FLAGS: ${{ matrix.prepare-flags }}
-      VARIANT: ${{ matrix.variant }}
+      PROFILE_FLAGS: ${{ matrix.profile-flags }}
 
     steps:
       - name: Checkout Code
@@ -140,20 +114,44 @@ jobs:
           mkdir "$validation_home"
           echo "VALIDATION_HOME=$validation_home" >> "$GITHUB_ENV"
 
-      - name: Prepare Clean Home
+      - name: Prepare Clean Home (bare)
         env:
           CHEZMOI_GITHUB_ACCESS_TOKEN: ${{ github.token }}
         run: |
           export HOME="$VALIDATION_HOME"
           cd "$HOME"
-          # shellcheck disable=SC2086 # PREPARE_FLAGS is a list of flags
-          "$INSTALLER_DIR/dotfiles-installer" install $PREPARE_FLAGS
+          # shellcheck disable=SC2086 # PROFILE_FLAGS is a list of flags
+          "$INSTALLER_DIR/dotfiles-installer" install \
+            --non-interactive --plain --install-prerequisites --prepare-only \
+            $PROFILE_FLAGS
 
-      - name: Validate Dotfiles
+      - name: Validate Dotfiles (bare)
         env:
           CHEZMOI_GITHUB_ACCESS_TOKEN: ${{ github.token }}
         run: |
           export HOME="$VALIDATION_HOME"
           cd "$HOME"
           bash "$GITHUB_WORKSPACE/.github/scripts/validate-dotfiles.sh" \
-            "$VARIANT" "$GITHUB_WORKSPACE" "$HOME/.config/chezmoi/chezmoi.toml"
+            bare "$GITHUB_WORKSPACE" "$HOME/.config/chezmoi/chezmoi.toml"
+
+      - name: Install Optional Tools (with-tools)
+        if: ${{ !cancelled() }}
+        env:
+          CHEZMOI_GITHUB_ACCESS_TOKEN: ${{ github.token }}
+        run: |
+          export HOME="$VALIDATION_HOME"
+          cd "$HOME"
+          # shellcheck disable=SC2086 # PROFILE_FLAGS is a list of flags
+          "$INSTALLER_DIR/dotfiles-installer" install \
+            --non-interactive --plain --install-prerequisites --prepare-only \
+            --install-tools $PROFILE_FLAGS
+
+      - name: Validate Dotfiles (with-tools)
+        if: ${{ !cancelled() }}
+        env:
+          CHEZMOI_GITHUB_ACCESS_TOKEN: ${{ github.token }}
+        run: |
+          export HOME="$VALIDATION_HOME"
+          cd "$HOME"
+          bash "$GITHUB_WORKSPACE/.github/scripts/validate-dotfiles.sh" \
+            with-tools "$GITHUB_WORKSPACE" "$HOME/.config/chezmoi/chezmoi.toml"

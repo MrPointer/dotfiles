@@ -20,7 +20,7 @@ description: Create and troubleshoot GitHub Actions workflows. Use when editing 
 ## Project Workflows
 
 - **installer-ci.yml**: Pull requests only. Change detection (installer filter and documentation-only exempt output) → build → test, privilege test, E2E (matrix: ubuntu, debian, fedora, centos containers + macOS) → dotfile validation; aggregates `Installer CI Status` and `Dotfile Validation Status`
-- **dotfile-validation.yml**: Reusable (`workflow_call`), called by installer-ci.yml; 8 jobs: Ubuntu and macOS × personal and work × bare and with-tools
+- **dotfile-validation.yml**: Reusable (`workflow_call`), called by installer-ci.yml; one job per platform and profile in its matrix (macOS runs personal only), each validating bare and then with tools in the same home
 - **auto-merge.yml**: Enables squash auto-merge on non-draft same-repository pull requests
 - **release.yml**: GoReleaser on version tags
 
