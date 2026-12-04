@@ -54,6 +54,7 @@ Personal dotfiles managed with [chezmoi]. This repo is the **chezmoi source dire
 4. **Separate work/personal dotfiles** - Work configs loaded conditionally in work environments
 5. **Global skills and agents live in `dot_claude/`** - Edit `dot_claude/skills/` and `dot_claude/agents/` here, never under `~/.claude/` directly
 6. **Nono profile work has a dedicated skill** - Load `managing-nono-profiles` before editing nono profiles, schemas, or agent shell wrappers.
+7. **`specs/` is a record, not a source of truth** - This repo is not spec-driven. `specs/` keeps the Spec Kit artifacts of features as they land, but they do not describe the current repo and may be outdated. Do not read, search, or cite anything under `specs/` unless your task is a Spec Kit run on a specific feature; then read only that feature's directory.
 
 ## Project Motivation
 
