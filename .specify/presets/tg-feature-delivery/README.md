@@ -1,6 +1,6 @@
-# Timor's Agentic Workflow
+# Feature Delivery
 
-Preset `0.5.0` supplies one project-installed lifecycle:
+Preset `0.6.0` supplies one project-installed lifecycle:
 
 `specify` → `clarify` when Draft → `plan` → `tasks` → `implement`.
 
@@ -13,20 +13,26 @@ creation; Implementation Authorization precedes mutation.
 
 ## Installation and Refresh
 
-Chezmoi manages the global distribution source but does not activate a project.
-From a project root:
+Projects install this preset through the `tg-feature-dev-kit` bundle, which
+also installs `tg-agents-md-constitution`. See the repository README for catalog
+registration. From a project root:
 
 ```sh
 specify init --here --integration opencode --ignore-agent-tools
-specify preset add --dev "$HOME/.config/specify/presets/timors-agentic-workflow"
+specify bundle install tg-feature-dev-kit
 ```
 
-Project copies remain pinned. To distribute a source update, the operator
-performs this explicit remove/add refresh:
+Project copies remain pinned until the operator refreshes them:
 
 ```sh
-specify preset remove timors-agentic-workflow
-specify preset add --dev "$HOME/.config/specify/presets/timors-agentic-workflow"
+specify bundle update tg-feature-dev-kit
+```
+
+To try unreleased changes from a clone of this repository, install the preset
+directly in development mode instead:
+
+```sh
+specify preset add --dev <clone>/presets/tg-feature-delivery
 ```
 
 After installation, manually inspect generated integration files: `specify`,
@@ -45,13 +51,17 @@ whose description matches the role. The reviewer does not modify the reviewed
 artifacts and writes only its review report; the writer modifies only its
 declared output. Project-local
 candidates are preferred; ambiguity requires a human choice. Runtime
-considerations neither grant access nor alter eligibility.
+considerations neither grant access nor alter eligibility; the implement
+environment check verifies them before any packet starts.
 
 Each packet has a dedicated branch and worktree. Workers may commit only there;
 the coordinator alone advances the active branch. The approved tracked feature
 directory is immutable during execution and is compared at dispatch, result
 acceptance, rebase, and integration. Packet branches integrate in topological
-order as one repository-policy-compliant commit per packet. Nothing is pushed.
+order as one repository-policy-compliant commit per packet. After the
+component-docs review, the coordinator delivers per the tasks.md delivery design:
+it may push branches it created and open draft PRs, and never marks ready,
+enables auto-merge, or merges.
 
 ## Replacement Cautions
 

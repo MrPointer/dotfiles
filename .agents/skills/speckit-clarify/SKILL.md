@@ -4,16 +4,17 @@ description: Converge a Feature Definition through one-question human dialogue.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
-  source: timors-agentic-workflow:commands/speckit.clarify.md
+  source: tg-feature-delivery:commands/speckit.clarify.md
+  version: 0.6.0
 ---
 
 ## Authority and Inputs
 
 Resolve the canonical feature directory from `.specify/feature.json` per
-`.specify/presets/timors-agentic-workflow/references/artifact-contracts.md` before
-any read. Read canonical `spec.md`, `.specify/presets/timors-agentic-workflow/references/artifact-contracts.md`,
-`.specify/presets/timors-agentic-workflow/references/feature-definition.md`, `.specify/presets/timors-agentic-workflow/references/clarification.md`, and
-`.specify/presets/timors-agentic-workflow/references/review-lifecycle.md`. `spec.md` is the only authority for product
+`.specify/presets/tg-feature-delivery/references/artifact-contracts.md` before
+any read. Read canonical `spec.md`, `.specify/presets/tg-feature-delivery/references/artifact-contracts.md`,
+`.specify/presets/tg-feature-delivery/references/feature-definition.md`, `.specify/presets/tg-feature-delivery/references/clarification.md`, and
+`.specify/presets/tg-feature-delivery/references/review-lifecycle.md`. `spec.md` is the only authority for product
 intent. Do not inspect repository reality or make technical design choices.
 
 ## Procedure
