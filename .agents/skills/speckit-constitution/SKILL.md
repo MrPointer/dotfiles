@@ -5,7 +5,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
   source: tg-agents-md-constitution:commands/speckit.constitution.md
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Manage Spec Kit-local governance

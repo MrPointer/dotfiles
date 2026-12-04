@@ -5,7 +5,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
   source: tg-feature-delivery:commands/speckit.plan.md
-  version: 0.6.0
+  version: 0.6.1
 ---
 
 ## Authority and Inputs

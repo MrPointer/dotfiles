@@ -5,7 +5,7 @@
 - **Inputs**: current `spec.md` intent, `plan.md`, `plan-overview.md`, overview contract in `.specify/presets/tg-feature-delivery/writers/plan-overview.md`, prior role report
 - **Workspace**: correctly targeted feature/repository view that the reviewer does not modify
 - **Exclusions**: no modification of any reviewed artifact, no plan design or clarity review, no human acceptance decision
-- **Output**: your review report only, written outside the reviewed set
+- **Output**: your review report only, written outside the reviewed set; read the existing report first, then append one complete round that follows `.specify/presets/tg-feature-delivery/templates/review-report-template.md` and keep earlier rounds unchanged
 
 This review runs only after `plan_design` and `plan_clarity` are current and
 non-blocking for the current Revision. Independently determine whether

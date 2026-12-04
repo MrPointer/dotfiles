@@ -54,6 +54,7 @@
 !.opencode/agents/**/*
 !.claude/skills/**/*
 !.opencode/skills/**/*
+!.opencode/commands/**/*
 
 # Spec Kit install (machine-local paths are ignored by .specify/.gitignore)
 !.specify/
