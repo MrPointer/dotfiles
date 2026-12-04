@@ -4,25 +4,26 @@ description: Ground, design, review, explain, and obtain acceptance for the norm
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
-  source: timors-agentic-workflow:commands/speckit.plan.md
+  source: tg-feature-delivery:commands/speckit.plan.md
+  version: 0.6.0
 ---
 
 ## Authority and Inputs
 
 Require canonical `spec.md` with status Ready. Resolve the canonical feature
 directory from `.specify/feature.json` per
-`.specify/presets/timors-agentic-workflow/references/artifact-contracts.md` before
+`.specify/presets/tg-feature-delivery/references/artifact-contracts.md` before
 reading any artifact. Read
-`.specify/presets/timors-agentic-workflow/references/artifact-contracts.md`, `.specify/presets/timors-agentic-workflow/references/planning-grounding.md`,
-`.specify/presets/timors-agentic-workflow/references/plan-lifecycle.md`, `.specify/presets/timors-agentic-workflow/references/review-lifecycle.md`,
-`.specify/presets/timors-agentic-workflow/references/model-and-worker-selection.md`, and reviewer packets
-`.specify/presets/timors-agentic-workflow/reviewers/plan-design.md`, `.specify/presets/timors-agentic-workflow/reviewers/plan-clarity.md`, and
-`.specify/presets/timors-agentic-workflow/reviewers/plan-overview-fidelity.md`, and writer packet
-`.specify/presets/timors-agentic-workflow/writers/plan-overview.md`. Use
-`.specify/presets/timors-agentic-workflow/templates/grounding-notes-template.md`, `.specify/presets/timors-agentic-workflow/templates/research-template.md`,
-`.specify/presets/timors-agentic-workflow/templates/plan-template.md`, `.specify/presets/timors-agentic-workflow/templates/review-report-template.md`,
-`.specify/presets/timors-agentic-workflow/templates/plan-overview-template.md`, and
-`.specify/presets/timors-agentic-workflow/templates/review-dispositions-template.md`. A project
+`.specify/presets/tg-feature-delivery/references/artifact-contracts.md`, `.specify/presets/tg-feature-delivery/references/planning-grounding.md`,
+`.specify/presets/tg-feature-delivery/references/plan-lifecycle.md`, `.specify/presets/tg-feature-delivery/references/review-lifecycle.md`,
+`.specify/presets/tg-feature-delivery/references/model-and-worker-selection.md`, and reviewer packets
+`.specify/presets/tg-feature-delivery/reviewers/plan-design.md`, `.specify/presets/tg-feature-delivery/reviewers/plan-clarity.md`, and
+`.specify/presets/tg-feature-delivery/reviewers/plan-overview-fidelity.md`, and writer packet
+`.specify/presets/tg-feature-delivery/writers/plan-overview.md`. Use
+`.specify/presets/tg-feature-delivery/templates/grounding-notes-template.md`, `.specify/presets/tg-feature-delivery/templates/research-template.md`,
+`.specify/presets/tg-feature-delivery/templates/plan-template.md`, `.specify/presets/tg-feature-delivery/templates/review-report-template.md`,
+`.specify/presets/tg-feature-delivery/templates/plan-overview-template.md`, and
+`.specify/presets/tg-feature-delivery/templates/review-dispositions-template.md`. A project
 constitution is optional governance input. `plan.md` is the sole normative plan;
 `plan-overview.md` is its non-normative human view.
 
@@ -40,17 +41,19 @@ constitution is optional governance input. `plan.md` is the sole normative plan;
    Draft and `clarify` before this command continues.
 3. Write a self-contained plan that restates every durable decision needed by task
    planning. Classify changes before writing, apply Revision, acceptance, and
-   review-pointer transitions exactly as `.specify/presets/timors-agentic-workflow/references/plan-lifecycle.md` requires,
-   and refuse a material change after the package lock.
+   review-pointer transitions exactly as `.specify/presets/tg-feature-delivery/references/plan-lifecycle.md` requires,
+   and refuse a material change after the package lock. Trial-run each new check
+   the plan defines and record the results as that reference requires, before any
+   review.
 4. Bind the writer under
-   `.specify/presets/timors-agentic-workflow/references/model-and-worker-selection.md`
+   `.specify/presets/tg-feature-delivery/references/model-and-worker-selection.md`
    and have it generate `plan-overview.md` for the current Revision. Present it to
    the human to confirm direction before any review. A change of direction is a
    human decision: record it in `plan.md` under step 3 (or return `spec.md` to
    Draft when intent changes), then regenerate the overview. This overview is not
    fidelity-reviewed.
 5. Bind, invoke, and record independent design and clarity reviews under
-   `.specify/presets/timors-agentic-workflow/references/review-lifecycle.md`. Remediate
+   `.specify/presets/tg-feature-delivery/references/review-lifecycle.md`. Remediate
    only findings that review lifecycle permits directly or a human accepted. After
    each human answer, append its dispositions to `review-dispositions.md` before
    any rerun. Rerun only applicable scope; retain unaffected roles only through the

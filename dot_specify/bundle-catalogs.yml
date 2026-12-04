@@ -1,0 +1,7 @@
+schema_version: "1.0"
+catalogs:
+  - id: feature-dev-kit
+    url: https://raw.githubusercontent.com/MrPointer/feature-dev-kit/main/catalogs/bundle-catalog.json
+    priority: 1
+    install_policy: install-allowed
+    description: Feature Dev Kit bundles

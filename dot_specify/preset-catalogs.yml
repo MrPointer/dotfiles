@@ -1,0 +1,16 @@
+catalogs:
+  - name: feature-dev-kit
+    url: https://raw.githubusercontent.com/MrPointer/feature-dev-kit/main/catalogs/preset-catalog.json
+    priority: 1
+    install_allowed: true
+    description: Feature Dev Kit presets
+  - name: default
+    url: https://raw.githubusercontent.com/github/spec-kit/main/presets/catalog.json
+    priority: 2
+    install_allowed: true
+    description: Built-in catalog of installable presets
+  - name: community
+    url: https://raw.githubusercontent.com/github/spec-kit/main/presets/catalog.community.json
+    priority: 3
+    install_allowed: false
+    description: Community-contributed presets (discovery only)

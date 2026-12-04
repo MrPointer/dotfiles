@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "tg-feature-delivery": {
+      "version": "0.6.0",
+      "source": {
+        "kind": "catalog",
+        "catalog": "feature-dev-kit"
+      },
+      "manifest_hash": "sha256:8e113d68129d560ac93def700acf3c5a9215f84e9ae48e639b9bb710eb8cac5c",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "agy": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
+        "claude": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
+        "codex": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
+        "docker-agent": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
+        "muse": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
+        "opencode": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
+        "zed": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ]
+      },
+      "registered_skills": {},
+      "installed_at": "2026-12-04T18:52:27.166562+00:00"
+    },
+    "tg-agents-md-constitution": {
+      "version": "0.1.0",
+      "source": {
+        "kind": "catalog",
+        "catalog": "feature-dev-kit"
+      },
+      "manifest_hash": "sha256:e6b950c5aa9f5738e8ebba3ad9c696b8da081e211010a075cb9fc697822c8a05",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "agy": [
+          "speckit.constitution"
+        ],
+        "claude": [
+          "speckit.constitution"
+        ],
+        "codex": [
+          "speckit.constitution"
+        ],
+        "docker-agent": [
+          "speckit.constitution"
+        ],
+        "muse": [
+          "speckit.constitution"
+        ],
+        "opencode": [
+          "speckit.constitution"
+        ],
+        "zed": [
+          "speckit.constitution"
+        ]
+      },
+      "registered_skills": {},
+      "installed_at": "2026-12-04T18:52:28.101309+00:00"
+    }
+  }
+}

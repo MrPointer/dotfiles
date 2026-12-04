@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-04T18:52:28Z",
+  "bundles": [
+    {
+      "bundle_id": "tg-feature-dev-kit",
+      "version": "0.1.0",
+      "installed_at": "2026-12-04T18:52:28Z",
+      "contributed_components": [
+        {
+          "kind": "presets",
+          "id": "tg-feature-delivery",
+          "version": "0.6.0",
+          "priority": 10,
+          "strategy": "replace"
+        },
+        {
+          "kind": "presets",
+          "id": "tg-agents-md-constitution",
+          "version": "0.1.0",
+          "priority": 10,
+          "strategy": "replace"
+        }
+      ],
+      "required_components": [
+        {
+          "kind": "presets",
+          "id": "tg-feature-delivery",
+          "version": "0.6.0",
+          "priority": 10,
+          "strategy": "replace"
+        },
+        {
+          "kind": "presets",
+          "id": "tg-agents-md-constitution",
+          "version": "0.1.0",
+          "priority": 10,
+          "strategy": "replace"
+        }
+      ],
+      "installed_versions": {
+        "presets:tg-feature-delivery": "0.6.0",
+        "presets:tg-agents-md-constitution": "0.1.0"
+      }
+    }
+  ]
+}
