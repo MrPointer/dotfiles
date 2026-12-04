@@ -46,6 +46,13 @@
           "speckit.tasks",
           "speckit.implement"
         ],
+        "opencode": [
+          "speckit.specify",
+          "speckit.clarify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement"
+        ],
         "zed": [
           "speckit.specify",
           "speckit.clarify",
@@ -55,7 +62,7 @@
         ]
       },
       "registered_skills": {},
-      "installed_at": "2026-12-04T20:35:51.259066+00:00"
+      "installed_at": "2026-12-04T20:48:15.917949+00:00"
     },
     "tg-agents-md-constitution": {
       "version": "0.1.1",
@@ -82,12 +89,15 @@
         "muse": [
           "speckit.constitution"
         ],
+        "opencode": [
+          "speckit.constitution"
+        ],
         "zed": [
           "speckit.constitution"
         ]
       },
       "registered_skills": {},
-      "installed_at": "2026-12-04T20:35:52.436685+00:00"
+      "installed_at": "2026-12-04T20:48:17.017824+00:00"
     }
   }
 }
