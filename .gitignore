@@ -55,6 +55,14 @@
 !.claude/skills/**/*
 !.opencode/skills/**/*
 
+# Spec Kit install (machine-local paths are ignored by .specify/.gitignore)
+!.specify/
+!.specify/**
+
+# Spec Kit user-level catalogs (chezmoi source for ~/.specify)
+!dot_specify/
+!dot_specify/**
+
 # ...even if they are in subdirectories
 !*/
 

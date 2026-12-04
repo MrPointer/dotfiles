@@ -45,7 +45,6 @@ Personal dotfiles managed with [chezmoi]. This repo is the **chezmoi source dire
 - `docs/architecture.md` — Repository-wide integration boundaries among the installer, chezmoi rendering, and shell runtime
 - `docs/contracts/chezmoi-data.md` — Canonical installer-to-template data contract; read it when changing produced keys or template consumers
 - `installer/docs/` — Installer-only domain, architecture, and installation processes. Use `installer/AGENTS.md` as the discovery entry point for installer development rather than loading installer internals for dotfile-only work.
-- `docs/spec-kit-workflow/architecture.md` — Isolated architecture of the project-installed Spec Kit workflow preset
 
 ## Key Conventions
 
