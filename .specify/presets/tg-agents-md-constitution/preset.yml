@@ -3,7 +3,7 @@ schema_version: "1.0"
 preset:
   id: "tg-agents-md-constitution"
   name: "AGENTS.md Constitution"
-  version: "0.1.0"
+  version: "0.1.1"
   description: "A standalone Spec Kit adapter that resolves repository AGENTS.md governance without copying or changing project rules."
   author: "Timor Gruber"
   license: "MIT"

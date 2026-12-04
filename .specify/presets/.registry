@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "presets": {
     "tg-feature-delivery": {
-      "version": "0.6.0",
+      "version": "0.6.1",
       "source": {
         "kind": "catalog",
         "catalog": "feature-dev-kit"
       },
-      "manifest_hash": "sha256:8e113d68129d560ac93def700acf3c5a9215f84e9ae48e639b9bb710eb8cac5c",
+      "manifest_hash": "sha256:275d1022c516396640095891b74c880c8499fe55bf84c5b5c25636bff9bf4bba",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -46,13 +46,6 @@
           "speckit.tasks",
           "speckit.implement"
         ],
-        "opencode": [
-          "speckit.specify",
-          "speckit.clarify",
-          "speckit.plan",
-          "speckit.tasks",
-          "speckit.implement"
-        ],
         "zed": [
           "speckit.specify",
           "speckit.clarify",
@@ -62,15 +55,15 @@
         ]
       },
       "registered_skills": {},
-      "installed_at": "2026-12-04T18:52:27.166562+00:00"
+      "installed_at": "2026-12-04T20:35:51.259066+00:00"
     },
     "tg-agents-md-constitution": {
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "kind": "catalog",
         "catalog": "feature-dev-kit"
       },
-      "manifest_hash": "sha256:e6b950c5aa9f5738e8ebba3ad9c696b8da081e211010a075cb9fc697822c8a05",
+      "manifest_hash": "sha256:3b494ba2c8e6ae9b26e88d5e4bd6be34cb6bd24a1b4b32fa8fdaec886d538393",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -89,15 +82,12 @@
         "muse": [
           "speckit.constitution"
         ],
-        "opencode": [
-          "speckit.constitution"
-        ],
         "zed": [
           "speckit.constitution"
         ]
       },
       "registered_skills": {},
-      "installed_at": "2026-12-04T18:52:28.101309+00:00"
+      "installed_at": "2026-12-04T20:35:52.436685+00:00"
     }
   }
 }

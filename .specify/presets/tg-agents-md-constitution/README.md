@@ -5,7 +5,7 @@ constitution template and `/speckit.constitution` command with a fixed
 constitution that delegates project governance to the normal harness scope and
 keeps optional Spec Kit-only rules separate.
 
-- **Preset version:** `0.1.0`
+- **Preset version:** `0.1.1`
 - **Spec Kit compatibility:** `>=0.12.11`
 - **Fixed infrastructure:** `.specify/memory/constitution.md`
 - **Writable Spec Kit-local source:** `.specify/memory/constitution.local.md`
@@ -88,8 +88,9 @@ This preset does not replace or modify the stock `specify`, `clarify`, `plan`,
 `checklist`, `tasks`, `analyze`, or `implement` phases. They continue to consume
 `.specify/memory/constitution.md`; the fixed constitution then requires
 governance resolution from the applicable `AGENTS.md` files and optional local
-source. The package harness verifies this contract text and a plan-equivalent
-read, but does not invoke a model through every phase. No phase customization
+source. The test harness in the source repository verifies this contract text
+and a plan-equivalent read, but does not invoke a model through every phase.
+See "Validation scope" for where the harness lives. No phase customization
 was needed because the centralized constitution artifact is the existing Spec
 Kit seam.
 
@@ -103,16 +104,22 @@ that does not expose nested files, source precedence, or file contents limits
 what the command can verify; the command reports that limitation instead of
 guessing.
 
-The deterministic harness in `tests/test_harness.py` simulates the governance
-resolution contract because model execution is unavailable. It uses temporary
-project copies and never touches the real home directory.
+The deterministic test harness simulates the governance resolution contract
+because model execution is unavailable. It uses temporary project copies and
+never touches the real home directory.
 
 ## Validation scope
 
-Run the package-only checks from this directory:
+The harness is not part of the installed preset. The release archive excludes
+the preset's `tests/` folder, so an installed copy under
+`.specify/presets/tg-agents-md-constitution/` has no harness. The harness lives
+only in the source repository, `MrPointer/feature-dev-kit`, at
+`presets/tg-agents-md-constitution/tests/test_harness.py`.
+
+To run it, clone that repository. Then run this from the clone's root:
 
 ```sh
-./tests/test_harness.py
+python3 presets/tg-agents-md-constitution/tests/test_harness.py
 ```
 
 The harness validates manifest mappings and text contracts, root-only and
