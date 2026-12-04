@@ -102,7 +102,6 @@ See `docs/domain/<area>.md` for <brief description>.
 - **documenting-architecture**: Architecture docs reference domain concepts (e.g., "the auth module handles User authentication — see domain/users.md for the User entity definition")
 - **documenting-business-processes**: Process docs describe flows between domain entities (e.g., "the registration process creates a User and assigns them to a Workspace")
 - **documenting-components**: Component docs reference domain terms without redefining them
-- **planning-project-features**: The planning workflow's exploration step benefits from domain docs — agents understand the business context without re-exploring code
 
 ## Rules
 
