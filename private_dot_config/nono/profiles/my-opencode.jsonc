@@ -11,7 +11,6 @@
       "allow": [
          "$XDG_CACHE_HOME/uv",
          "$XDG_DATA_HOME/uv/tools", // Mostly for semble search
-         "$XDG_CACHE_HOME/huggingface/hub/models--minishlab--blink-code-16M-int8", // Semble model cache
          "$HOME/.npm/_cacache"
       ],
       "read": [

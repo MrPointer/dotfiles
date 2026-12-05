@@ -10,7 +10,7 @@
       "allow": [
          "$XDG_CACHE_HOME/uv",
          "$XDG_DATA_HOME/uv/tools", // Mostly for semble search
-         "$XDG_CACHE_HOME/huggingface/hub/models--minishlab--blink-code-16M-int8", // Semble model cache
+         "$XDG_CACHE_HOME/huggingface/hub", // Semble model cache; the Linux Claude pack does not grant ~/.cache
          "$XDG_DATA_HOME/deck/status", // Deck writes agent status JSON here
          "$XDG_DATA_HOME/deck/hooks", // Deck writes session sidecar JSON here
          "$TMPDIR"
