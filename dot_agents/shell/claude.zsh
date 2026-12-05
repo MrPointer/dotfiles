@@ -50,6 +50,10 @@ function claude-rust() { _claude_nono claude-code-rust "$@" }
 
 function claude-personal-cv() { _claude_nono claude-code-personal-cv "$@" }
 
+function claude-feature-dev-kit() { _claude_nono claude-code-feature-dev-kit "$@" }
+
 function claude-acp() { _claude_acp my-claude-code "$@" }
 
 function claude-chezmoi-acp() { _claude_acp claude-code-chezmoi "$@" }
+
+function claude-feature-dev-kit-acp() { _claude_acp claude-code-feature-dev-kit "$@" }

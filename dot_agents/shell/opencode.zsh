@@ -31,3 +31,5 @@ function opencode-rust() { _opencode_nono opencode-rust "$@" }
 function opencode-chezmoi() { _opencode_nono opencode-chezmoi "$@" }
 
 function opencode-personal-cv() { _opencode_nono opencode-personal-cv "$@" }
+
+function opencode-feature-dev-kit() { _opencode_nono opencode-feature-dev-kit "$@" }

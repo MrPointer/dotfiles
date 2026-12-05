@@ -1,0 +1,22 @@
+{
+   "$schema": "../schemas/nono-profile.schema.json",
+   "extends": [
+      "my-claude-code",
+      "claude-code-python"
+   ],
+   "meta": {
+      "name": "claude-code-feature-dev-kit",
+      "description": "Claude Code profile for maintaining the feature dev kit - A speckit bundle for TG's feature development"
+   },
+   "filesystem": {
+      "allow": [],
+      "read": [
+         "$HOME/.local/bin",
+         "$HOME/.specify"
+      ],
+      "read_file": []
+   },
+   "network": {
+      "allow_domain": []
+   }
+}

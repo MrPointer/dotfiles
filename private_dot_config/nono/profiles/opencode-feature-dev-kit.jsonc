@@ -1,0 +1,17 @@
+{
+   "$schema": "../schemas/nono-profile.schema.json",
+   "extends": [
+      "my-opencode",
+      "opencode-python"
+   ],
+   "meta": {
+      "name": "opencode-feature-dev-kit",
+      "description": "OpenCode profile for maintaining the feature dev kit - A speckit bundle for TG's feature development"
+   },
+   "filesystem": {
+      "read": [
+         "$HOME/.local/bin",
+         "$HOME/.specify"
+      ]
+   }
+}
