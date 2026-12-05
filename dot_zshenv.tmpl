@@ -3,6 +3,9 @@ path=("$HOME/.local/bin" "$HOME/bin" /usr/local/bin $path)
 export PATH
 export GPG_TTY=$(tty)
 export EZA_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/eza"
+# Match the Agent SDK (Zed ACP sessions), which sets this, so all Claude Code
+# launches share one state file at ~/.claude/.claude.json.
+export CLAUDE_CONFIG_DIR="$HOME/.claude"
 
 function load_brew_env() {
     # Load (home)brew

@@ -149,7 +149,10 @@ function _nono_agent_run() {
     acp_args=(--silent --startup-timeout 0)
   fi
 
+  # The sandbox blocks huggingface.co, so tools such as semble must load their
+  # embedding models from the local cache instead of checking the Hub.
   GIT_CONFIG_GLOBAL="$HOME/.config/git/agent.gitconfig" \
+  HF_HUB_OFFLINE=1 \
     nono run \
     --profile "$profile" \
     --allow-cwd \
