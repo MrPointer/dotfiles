@@ -1,0 +1,10 @@
+{
+   "$schema": "../schemas/nono-profile.schema.json",
+   "extends": [
+      "opencode-rust"
+   ],
+   "meta": {
+      "name": "opencode-agent-model-resolver",
+      "description": "OpenCode profile for the agent-model-resolver Rust project"
+   }
+}
