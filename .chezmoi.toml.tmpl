@@ -1,3 +1,9 @@
 {{ dict "data" (omit . "chezmoi") | toToml }}
 [diff]
     exclude = ["scripts"]
+
+# Applies to every gitHub* template function, not only the nvm release lookup.
+# Use a shorter period if gitHubKeys is ever used: SSH key additions and
+# removals would otherwise go unnoticed for up to a week.
+[gitHub]
+    refreshPeriod = "168h"
