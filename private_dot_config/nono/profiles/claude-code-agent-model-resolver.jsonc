@@ -1,0 +1,10 @@
+{
+   "$schema": "../schemas/nono-profile.schema.json",
+   "extends": [
+      "claude-code-rust"
+   ],
+   "meta": {
+      "name": "claude-code-agent-model-resolver",
+      "description": "Claude Code profile for the agent-model-resolver Rust project"
+   }
+}
