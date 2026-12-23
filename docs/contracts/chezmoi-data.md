@@ -21,7 +21,7 @@ Chezmoi's built-in `.chezmoi.*` values are not part of this shared data contract
 
 For an existing installation, run `chezmoi init` or `chezmoi update --init` once to adopt the repository config template. The template builds a `data` table from `omit . "chezmoi"` and serializes it with `toToml`, so personal, work, GPG, and unknown custom data keys survive repeated initialization. A fresh init with no existing data writes no installer-specific data; it does not invent identity, work-environment, system, or GPG values.
 
-This preservation applies only to template data. Manually customized top-level config outside `data` is not carried forward; the template currently writes the preserved `data` plus `diff.exclude = ["scripts"]`. A normal `chezmoi apply` does not regenerate the config.
+This preservation applies only to template data. Manually customized top-level config outside `data` is not carried forward; the template currently writes the preserved `data` plus `diff.exclude = ["scripts"]` and `gitHub.refreshPeriod = "168h"`. A normal `chezmoi apply` does not regenerate the config.
 
 ## Data Schema
 
