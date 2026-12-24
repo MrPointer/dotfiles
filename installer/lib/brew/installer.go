@@ -22,9 +22,6 @@ const (
 	// LinuxBrewPath is the default installation path for Homebrew on Linux.
 	LinuxBrewPath = "/home/linuxbrew/.linuxbrew/bin/brew"
 
-	// MacOSIntelBrewPath is the default installation path for Homebrew on Intel macOS.
-	MacOSIntelBrewPath = "/usr/local/bin/brew"
-
 	// MacOSArmBrewPath is the default installation path for Homebrew on ARM macOS.
 	MacOSArmBrewPath = "/opt/homebrew/bin/brew"
 )
@@ -42,7 +39,7 @@ func DetectBrewPath(systemInfo *compatibility.SystemInfo, pathOverride string) (
 				return MacOSArmBrewPath, nil
 			}
 
-			return MacOSIntelBrewPath, nil
+			return "", fmt.Errorf("unsupported macOS architecture: %s (only arm64 is supported)", systemInfo.Arch)
 
 		case "linux":
 			return LinuxBrewPath, nil

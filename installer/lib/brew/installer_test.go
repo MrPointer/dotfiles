@@ -31,7 +31,7 @@ func Test_DetectBrewPath_ReturnsExpectedPath_WhenCompatible(t *testing.T) {
 		errorExpected bool
 	}{
 		{"darwin/arm64", &compatibility.SystemInfo{OSName: "darwin", Arch: "arm64"}, brew.MacOSArmBrewPath, false},
-		{"darwin/amd64", &compatibility.SystemInfo{OSName: "darwin", Arch: "amd64"}, brew.MacOSIntelBrewPath, false},
+		{"darwin/amd64", &compatibility.SystemInfo{OSName: "darwin", Arch: "amd64"}, "", true},
 		{"linux/amd64", &compatibility.SystemInfo{OSName: "linux", Arch: "amd64"}, brew.LinuxBrewPath, false},
 		{"unsupported", &compatibility.SystemInfo{OSName: "plan9", Arch: "amd64"}, "", true},
 		{"no sysinfo", nil, "", true},
