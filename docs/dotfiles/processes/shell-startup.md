@@ -31,7 +31,8 @@ flowchart TD
         D1 --> D4["BREW_LOADED=true"]
         D2 --> D4
         D3 --> D4
-        D4 --> F{Linux + mold?}
+        D4 --> E[Append toolchain PATHs]
+        E --> F{Linux + mold?}
         F -- Yes --> F1[Set RUSTFLAGS for mold]
         F -- No --> G
         F1 --> G{work_env?}
@@ -82,8 +83,9 @@ flowchart TD
    - **Linux**: Call `load_brew_env` immediately — PATH consistency is more important than startup speed
    - **Devbox**: Add brew directories to PATH directly — no `eval` needed
    - Set `BREW_LOADED=true` to prevent double-loading
-4. **Set up Rust linker** — On Linux with mold available, configure `RUSTFLAGS` to use mold
-5. **Load work environment** — If `personal.work_env` is true, see the [work environment loading process][work-env-loading]
+4. **Append toolchain PATHs** — Add `~/.cargo/bin`, `~/.bun/bin`, and `~/go/bin` to the end of PATH, each only if the directory exists. Existing commands keep precedence over packages installed there.
+5. **Set up Rust linker** — On Linux with mold available, configure `RUSTFLAGS` to use mold
+6. **Load work environment** — If `personal.work_env` is true, see the [work environment loading process][work-env-loading]
 
 ### `.zshrc` Phase (Interactive Shells Only)
 
@@ -93,7 +95,7 @@ flowchart TD
 4. **Set up completions** — Configure fpath, add Homebrew's `share/zsh/site-functions` directory before `compinit`, then run `compinit -C` (cached).
 5. **Complete deferred brew loading** — If `DEFER_BREW_LOAD` is `true`, call `load_brew_env` now
 6. **Set up aliases** — Git, neovim, GPG unlock
-7. **Add tool PATHs** — Cargo, Go, Ruby gems, clang-format, bun (conditional on tool availability)
+7. **Add tool PATHs** — Ruby gems and clang-format (conditional on tool availability)
 8. **Cache completions** — Generate completion files for cargo, poetry, pip, pipx only if missing or older than 7 days. `pipx` completion generation requires both `pipx` and `register-python-argcomplete` to exist before invoking argcomplete.
 9. **Source work RC extension** — If `personal.work_env` is true, source `WORK_ZSH_RC_EXTENSION` (see [work environment loading][work-env-loading])
 10. **Load oh-my-zsh functions and plugins** — Vendored git functions, key-bindings, git, dotenv plugins
@@ -114,7 +116,7 @@ flowchart TD
 #### Work profile not readable
 
 - **Trigger**: `work_env` is true but the profile file doesn't exist or isn't readable
-- **At step**: `.zshenv` step 5
+- **At step**: `.zshenv` step 6
 - **Handling**: The `[[ -r ... ]]` guard skips sourcing. Shell starts without work config.
 - **User impact**: Work-specific environment variables and paths won't be set. Run the installer with `--work-env` to regenerate.
 

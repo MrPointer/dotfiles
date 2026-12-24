@@ -45,6 +45,15 @@ if [[ ! -v BREW_LOADED || "$BREW_LOADED" == "false" ]]; then
     BREW_LOADED=true
 fi
 
+# Language toolchains, for non-interactive shells too. (N-/) keeps only existing
+# directories. Appended so installed packages cannot shadow existing commands.
+path+=(
+    "$HOME/.cargo/bin"(N-/)
+    "$HOME/.bun/bin"(N-/)
+    "$HOME/go/bin"(N-/)
+)
+export PATH
+
 {{ if (eq .chezmoi.os "linux") -}}
 if [[ -x "$HOME/.cargo/bin/cargo" ]] && command -v mold &>/dev/null; then
     # Always prefer to use mold as the linker on Linux
