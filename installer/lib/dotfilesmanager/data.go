@@ -20,6 +20,7 @@ type DotfilesWorkEnvData struct {
 
 type DotfilesSystemData struct {
 	Shell               string            `mapstructure:"shell"`
+	BrewPathPosition    string            `mapstructure:"brew_path_position"`
 	GenericWorkProfile  mo.Option[string] `mapstructure:"generic_work_profile"`
 	SpecificWorkProfile mo.Option[string] `mapstructure:"specific_work_profile"`
 }

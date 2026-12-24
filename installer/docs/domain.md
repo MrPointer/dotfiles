@@ -66,6 +66,7 @@ Progress and Plain discard external command output; Passthrough preserves it.
 - **Distribution mappings are exact**: When a manager mapping contains distribution-specific names, the detected distribution must have an explicit entry; the resolver does not guess a fallback.
 - **Optional tools remain optional**: Tool configuration and tool-install failures do not alter the installer-to-template data contract.
 - **Shell source is explicit**: Values other than `auto`, `brew`, and `system` are invalid.
+- **Homebrew PATH position is separate from Homebrew installation**: The installer records the [Homebrew PATH placement][homebrew-path-placement] choice whether or not it installs Homebrew.
 
 ## Glossary
 
@@ -80,6 +81,7 @@ Progress and Plain discard external command output; Passthrough preserves it.
 | Shell source strategy | Policy that chooses where the requested shell is installed and resolved |
 
 [chezmoi-data-contract]: ../../docs/contracts/chezmoi-data.md
+[homebrew-path-placement]: ../../docs/dotfiles/domain.md#homebrew-path-placement
 [compatibility-yaml]: ../internal/config/compatibility.yaml
 [packagemap-yaml]: ../internal/config/packagemap.yaml
 [tools-yaml]: ../internal/config/tools.yaml

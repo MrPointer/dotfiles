@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/samber/mo"
+	"github.com/spf13/viper"
 	"github.com/stretchr/testify/require"
 
 	"github.com/MrPointer/dotfiles/installer/lib/dotfilesmanager"
@@ -358,4 +359,34 @@ func Test_Initialize_WritesCompleteData_WhenAllFieldsProvided(t *testing.T) {
 	require.Contains(t, configStr, "Acme Corp")
 	require.Contains(t, configStr, "john.doe@acme.com")
 	require.Contains(t, configStr, "/bin/zsh")
+}
+
+func Test_Initialize_WritesBrewPathPosition_WhenSystemDataProvided(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test")
+	}
+
+	configFilePath := filepath.Join(t.TempDir(), "chezmoi.toml")
+
+	config := chezmoi.DefaultChezmoiConfig(configFilePath, t.TempDir())
+	manager := chezmoi.NewChezmoiManager(logger.DefaultLogger, utils.NewDefaultFileSystem(), &osmanager.MoqUserManager{}, &utils.MoqCommander{}, &pkgmanager.MoqPackageManager{}, &httpclient.MoqHTTPClient{}, utils.DisplayModeProgress, config)
+
+	data := dotfilesmanager.DotfilesData{
+		Email:     "test@example.com",
+		FirstName: "John",
+		LastName:  "Doe",
+		SystemData: mo.Some(dotfilesmanager.DotfilesSystemData{
+			Shell:            "zsh",
+			BrewPathPosition: "last",
+		}),
+	}
+
+	err := manager.Initialize(data)
+
+	require.NoError(t, err)
+
+	written := viper.New()
+	written.SetConfigFile(configFilePath)
+	require.NoError(t, written.ReadInConfig())
+	require.Equal(t, "last", written.GetString("data.system.brew_path_position"))
 }
