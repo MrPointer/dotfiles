@@ -64,24 +64,12 @@ function brew() {
 }
 
 # Fast PATH additions (no expensive operations)
-if command -v cargo &>/dev/null; then
-    export PATH="$PATH:$HOME/.cargo/bin"
-fi
-
-if command -v go &>/dev/null; then
-    export PATH="$PATH:$HOME/go/bin"
-fi
-
 if [[ -d "$BREW_HOME/lib/ruby" ]]; then
     export PATH="$PATH:$BREW_HOME/lib/ruby/gems/3.1.0/bin"
 fi
 
 if [[ -d "$BREW_HOME/opt/clang-format" ]]; then
     export PATH="$BREW_HOME/opt/clang-format/bin:$PATH"
-fi
-
-if command -v bun &>/dev/null; then
-    export PATH="$HOME/.bun/bin:$PATH"
 fi
 
 # COMPLETION CACHING: Generate completion functions only when missing or stale (>7 days)
