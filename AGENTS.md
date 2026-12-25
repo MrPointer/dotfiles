@@ -55,7 +55,7 @@ Personal dotfiles managed with [chezmoi]. This repo is the **chezmoi source dire
 5. **Global skills and agents live in `dot_claude/`** - Edit `dot_claude/skills/` and `dot_claude/agents/` here, never under `~/.claude/` directly
 6. **Nono profile work has a dedicated skill** - Load `managing-nono-profiles` before editing nono profiles, schemas, or agent shell wrappers.
 7. **`specs/` is a record, not a source of truth** - This repo is not spec-driven. `specs/` keeps the Spec Kit artifacts of features as they land, but they do not describe the current repo and may be outdated. Do not read, search, or cite anything under `specs/` unless your task is a Spec Kit run on a specific feature; then read only that feature's directory.
-8. **Chezmoi's own config is generated** - Change `~/.config/chezmoi/chezmoi.toml` through `.chezmoi.toml.tmpl`, then run `chezmoi init`. Never edit the generated file directly.
+8. **Chezmoi's own config is generated** - Change `~/.config/chezmoi/chezmoi.toml` through `.chezmoi.toml.tmpl`, then run `chezmoi init`. The exception is machine-specific values under `data`: edit them in the generated file and run `chezmoi apply`, because `chezmoi init` preserves them.
 
 ## Project Motivation
 

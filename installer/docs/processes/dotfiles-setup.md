@@ -67,6 +67,7 @@ flowchart TD
    |-------|--------|
    | `Email`, `FirstName`, `LastName` | Hardcoded (personal info) |
    | `Shell` | `--shell` flag (default: `zsh`) |
+   | `BrewPathPosition` | `--brew-path-position` flag (`first` or `last`, default: `first`) |
    | `GpgSigningKey` | Selected/created during [GPG setup][gpg-setup] |
    | `WorkEnv`, `WorkName`, `WorkEmail` | `--work-env`, `--work-name`, `--work-email` flags |
    | `GenericWorkProfile` | Computed: `~/.work/profile` (if work env) |

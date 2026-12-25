@@ -1,4 +1,10 @@
-{{ dict "data" (omit . "chezmoi") | toToml }}
+{{- $data := omit . "chezmoi" -}}
+{{- $system := deepCopy (dig "system" dict $data) -}}
+{{- if not (hasKey $system "brew_path_position") -}}
+{{-   $_ := set $system "brew_path_position" "first" -}}
+{{- end -}}
+{{- $_ := set $data "system" $system -}}
+{{ dict "data" $data | toToml }}
 [diff]
     exclude = ["scripts"]
 

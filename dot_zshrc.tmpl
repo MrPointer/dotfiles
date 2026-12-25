@@ -37,10 +37,27 @@ autoload -Uz bashcompinit && bashcompinit
 autoload -Uz select-word-style
 select-word-style bash
 
-# Load brew environment if deferred from zshenv
-if [[ -v DEFER_BREW_LOAD && "$DEFER_BREW_LOAD" == "true" ]]; then
-  load_brew_env
+{{- $brewPathPosition := dig "system" "brew_path_position" "first" . }}
+{{- if not (has $brewPathPosition (list "first" "last")) }}
+{{- fail (printf "system.brew_path_position must be \"first\" or \"last\", got \"%v\"" $brewPathPosition) }}
+{{- end }}
+
+# Full Homebrew environment, which puts Homebrew first in PATH
+if [[ -x "$BREW_HOME/bin/brew" ]]; then
+  eval "$("$BREW_HOME/bin/brew" shellenv)"
+{{- if eq $brewPathPosition "last" }}
+
+  # system.brew_path_position is "last": system commands win over Homebrew's,
+  # even when the inherited PATH had Homebrew in front
+  brew_dirs=("$BREW_HOME/bin"(N-/) "$BREW_HOME/sbin"(N-/))
+  path=(${path:|brew_dirs} $brew_dirs)
+  unset brew_dirs
+{{- end }}
 fi
+
+# User-local commands win. Needed even without Homebrew: macOS login shells run
+# path_helper after .zshenv, which moves system directories ahead of these.
+path=("$HOME/.local/bin" "$HOME/bin" $path)
 
 # Fast aliases (no command execution)
 alias gmv="git mv"

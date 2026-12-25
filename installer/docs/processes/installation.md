@@ -75,6 +75,7 @@ Result (full install): Machine is configured with the user's dotfiles and shell,
 
 Each sub-process has its own detailed failure scenarios. At the orchestration level:
 
+- An invalid `--brew-path-position` value (anything other than `first` or `last`) stops the installer before any system change, even when `--install-brew` is off
 - Any step failure in steps 1–9 causes the installer to exit non-zero — there is no rollback mechanism
 - Step 10 (optional tools) is non-fatal: individual tool failures are logged but do not affect the exit code
 - On macOS, Homebrew failure at step 2 blocks the entire flow (prerequisites depend on it)

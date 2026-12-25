@@ -26,6 +26,12 @@ import (
 	"github.com/spf13/viper"
 )
 
+// Supported values of the brew-path-position flag.
+const (
+	brewPathPositionFirst = "first"
+	brewPathPositionLast  = "last"
+)
+
 // Options and flags for the install command.
 var (
 	workEnvironment bool
@@ -34,6 +40,8 @@ var (
 	shellName       string
 	shellSource     string
 	installBrew     bool
+
+	brewPathPosition string
 
 	gitCloneProtocol     string
 	gitBranch            string
@@ -62,6 +70,13 @@ var installCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		// Use the global logger (already configured with proper progress/verbosity settings)
 		installLogger := cliLogger
+
+		// Reject invalid flag values before anything on the system is changed.
+		err := validateBrewPathPosition(brewPathPosition)
+		if err != nil {
+			installLogger.Error("%v", err)
+			os.Exit(1)
+		}
 
 		// Get basic system info first to determine if we need to install Homebrew early
 		osDetector := compatibility.NewDefaultOSDetector()
@@ -136,6 +151,16 @@ var installCmd = &cobra.Command{
 
 		installLogger.Success("Installation completed successfully")
 	},
+}
+
+// validateBrewPathPosition checks that the given brew-path-position value is supported.
+func validateBrewPathPosition(position string) error {
+	switch position {
+	case brewPathPositionFirst, brewPathPositionLast:
+		return nil
+	default:
+		return fmt.Errorf("invalid brew-path-position value: %s (must be 'first' or 'last')", position)
+	}
 }
 
 // createNativePackageManager creates the native package manager for the OS (apt, dnf, etc).
@@ -643,7 +668,8 @@ func initDotfilesManagerData(dm dotfilesmanager.DotfilesManager) error {
 		LastName:  "Gruber",
 		Email:     "timor.gruber@gmail.com",
 		SystemData: mo.Some(dotfilesmanager.DotfilesSystemData{
-			Shell: shellName,
+			Shell:            shellName,
+			BrewPathPosition: brewPathPosition,
 		}),
 	}
 
@@ -797,6 +823,8 @@ func init() {
 		"Where to find the shell binary: 'auto' (try brew, then system), 'brew' (homebrew only), or 'system' (system package manager only)")
 	installCmd.Flags().BoolVar(&installBrew, "install-brew", true,
 		"Install brew if not already installed")
+	installCmd.Flags().StringVar(&brewPathPosition, "brew-path-position", brewPathPositionFirst,
+		"Where to put Homebrew on PATH in interactive shells: 'first' (before system paths) or 'last' (after them)")
 	installCmd.Flags().StringVar(&gitCloneProtocol, "git-clone-protocol", "https",
 		"Use the given git clone protocol (ssh or https) for git operations")
 	installCmd.Flags().StringVar(&gitBranch, "git-branch", "",
@@ -816,6 +844,7 @@ func init() {
 	viper.BindPFlag("shell", installCmd.Flags().Lookup("shell"))
 	viper.BindPFlag("shell-source", installCmd.Flags().Lookup("shell-source"))
 	viper.BindPFlag("install-brew", installCmd.Flags().Lookup("install-brew"))
+	cobra.CheckErr(viper.BindPFlag("brew-path-position", installCmd.Flags().Lookup("brew-path-position")))
 	viper.BindPFlag("git-clone-protocol", installCmd.Flags().Lookup("git-clone-protocol"))
 	viper.BindPFlag("git-branch", installCmd.Flags().Lookup("git-branch"))
 

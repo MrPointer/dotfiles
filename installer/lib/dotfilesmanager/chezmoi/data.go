@@ -55,6 +55,7 @@ func (c *ChezmoiManager) Initialize(data dotfilesmanager.DotfilesData) error {
 
 	data.SystemData.MapValue(func(value dotfilesmanager.DotfilesSystemData) dotfilesmanager.DotfilesSystemData {
 		viperObject.Set("data.system.shell", value.Shell)
+		viperObject.Set("data.system.brew_path_position", value.BrewPathPosition)
 
 		if value.GenericWorkProfile.IsPresent() {
 			viperObject.Set("data.system.work_generic_dotfiles_profile", value.GenericWorkProfile)

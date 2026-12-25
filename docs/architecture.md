@@ -41,7 +41,7 @@ The project has three major parts that interact through a clear data contract: a
 
 ### Installer → Chezmoi (data contract)
 
-The installer initially writes `~/.config/chezmoi/chezmoi.toml`, and chezmoi exposes its `data.*` entries to source templates. During later initialization, the repository config template writes those values back while excluding chezmoi's built-in namespace; this preserves installer and unknown custom data keys. Other manually customized top-level config is not preserved. The exact keys, presence rules, and consumers are owned by the [chezmoi data contract][chezmoi-data-contract].
+The installer initially writes `~/.config/chezmoi/chezmoi.toml`, and chezmoi exposes its `data.*` entries to source templates. During later initialization, the repository config template writes those values back while excluding chezmoi's built-in namespace; this preserves installer and unknown custom data keys. It also adds a default for the Homebrew PATH position when that key is missing. Other manually customized top-level config is not preserved. The exact keys, presence rules, and consumers are owned by the [chezmoi data contract][chezmoi-data-contract].
 
 **Why TOML**: Chezmoi natively supports TOML config files. Viper (used by the installer) can write TOML. No translation layer needed.
 
@@ -51,7 +51,7 @@ The installer initially writes `~/.config/chezmoi/chezmoi.toml`, and chezmoi exp
 
 ### Shell Files → Runtime (sourcing chain)
 
-Generated shell files execute in Zsh's standard sourcing order: `.zshenv` (all shells) → `.zshrc` (interactive only). Within each file, conditional sourcing loads optional components ([work profiles][domain-work-env], [deferred Homebrew][domain-deferred-brew], tool integrations). See the [shell startup process][shell-startup] for the full flow.
+Generated shell files execute in Zsh's standard sourcing order: `.zshenv` (all shells) → `.zshrc` (interactive only). Within each file, conditional blocks load optional components ([work profiles][domain-work-env], Homebrew, tool integrations). `.zshenv` makes commands available in every shell, and `.zshrc` sets the final PATH order, including [Homebrew PATH placement][domain-brew-placement]. See the [shell startup process][shell-startup] for the full flow.
 
 ### Pull Request → Main (validation boundary)
 
@@ -64,7 +64,8 @@ Validation happens before merge, not after: Installer CI runs only on `pull_requ
 | Installer in Go | Rewrite from Bash to Go | Testability, type safety, cross-compilation via goreleaser. Bash installer was fragile and hard to maintain. |
 | Chezmoi as dotfiles manager | Not bare git, stow, or yadm | Templates with conditional logic, mature tooling, good cross-platform support. The two-tier work environment model relies on chezmoi's template system. |
 | Sheldon for Zsh plugins | Not oh-my-zsh framework | oh-my-zsh is used only for vendored function/plugin snippets (loaded as local files), not as a runtime framework. Sheldon is faster and more composable. |
-| Deferred Homebrew loading | Split across `.zshenv` / `.zshrc` | Homebrew's `shellenv` eval is expensive (~50ms). Deferring it on macOS keeps non-interactive shells fast while still having brew available for interactive use. |
+| Homebrew PATH setup | Append Homebrew's directories in `.zshenv`; run `brew shellenv` and set the PATH order in `.zshrc` | In macOS login shells, `/etc/zprofile` runs `path_helper` between the two files and moves the system directories to the front, so an order set in `.zshenv` is lost. Appending in `.zshenv` makes Homebrew commands available to non-interactive shells without reordering an inherited PATH. Those shells also skip the cost of `brew shellenv` (about 8 ms). The trade-off is that system commands win over same-name Homebrew commands in a non-interactive shell with a clean PATH. |
+| Configurable Homebrew PATH position | `first` or `last`, stored in the chezmoi data | Some machines need system commands to win over Homebrew's. A data key keeps that choice per machine while every machine shares the same templates. |
 | Python tooling as optional runtime surface | Offer `uv` through optional tools and keep shell startup guarded | The dotfiles do not manage Python versions or initialize Python version-manager shims. Existing `pip`, `poetry`, and `pipx` completions remain guarded, while brew-installed uv/uvx completions are discovered through Homebrew's completion directory. |
 | Pre-merge dotfile validation | Apply the pull request's dotfiles to clean homes in one CI job per platform and profile (macOS runs personal data only), each validating without optional tools and then with them in the same home, gated by an aggregate check, with auto-merge | Before merge, CI shows that a change applies and starts a working shell, including when optional tools are missing. Validating both phases in one job, and running macOS for personal data only, reduces demand on macOS hosted runners, which are scarce and left pull requests waiting, and avoids repeating runner setup for the with-tools phase. The aggregate always reports, so it can be a required check even when validation is skipped for documentation-only changes. |
 | Fresh clone on every apply | Delete and re-clone `~/.local/share/chezmoi` | Avoids merge conflicts and stale state. The installer always applies the latest from the configured branch. |
@@ -109,6 +110,6 @@ flowchart LR
 
 [chezmoi-data-contract]: contracts/chezmoi-data.md
 [domain-work-env]: dotfiles/domain.md#work-environment
-[domain-deferred-brew]: dotfiles/domain.md#deferred-homebrew-loading
+[domain-brew-placement]: dotfiles/domain.md#homebrew-path-placement
 [arch-installer]: ../installer/docs/architecture.md
 [shell-startup]: dotfiles/processes/shell-startup.md

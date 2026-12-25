@@ -44,6 +44,7 @@ dotfiles-installer install
 | `--work-email` | Work email address | `timor.gruber@solaredge.com` |
 | `--shell` | Shell to install and set as default | `zsh` |
 | `--install-brew` | Install Homebrew if not present | `true` |
+| `--brew-path-position` | Where Homebrew goes in PATH: `first` (Homebrew commands win) or `last` (system commands win) | `first` |
 | `--shell-source` | Where to find the shell: `auto`, `brew`, `system` | `auto` |
 | `--multi-user-system` | Configure for multi-user system | `false` |
 | `--git-clone-protocol` | Git protocol for operations | `https` |

@@ -66,24 +66,25 @@ Agents start through two paths: shell launcher functions such as `claude-chezmoi
 
 The `docker` feature grants trusted Docker engine sockets and a Docker client config without registry logins. See the [agent Docker access process][agent-docker-access].
 
-### Deferred Homebrew Loading
+### Homebrew PATH Placement
 
-A shell startup optimization pattern where Homebrew's expensive `shellenv` evaluation is postponed from `.zshenv` to `.zshrc` on macOS. This avoids the cost in non-interactive shells while keeping the environment available for interactive use.
+Homebrew PATH placement decides which command wins when Homebrew and the operating system provide one with the same name. The rules are the same on macOS and Linux.
 
-**Key state:**
+In interactive shells, the `system.brew_path_position` setting controls the placement:
 
-- `DEFER_BREW_LOAD` — flag set in `.zshenv` to signal that loading should happen later
-- `BREW_LOADED` — guard that prevents double-evaluation across sourced files
+| Value | Homebrew's place in PATH | Same-name command |
+|-------|--------------------------|-------------------|
+| `first` (default) | Ahead of the system directories | Homebrew wins |
+| `last` | At the end | The system wins |
 
-**Platform behavior:**
+With either value, commands in `~/.local/bin` and `~/bin` win over both Homebrew and system commands.
 
-| Platform | Behavior | Reason |
-|----------|----------|--------|
-| macOS | Deferred to `.zshrc` | Optimize non-interactive shell startup |
-| Linux | Loaded immediately in `.zshenv` | Homebrew is less common; consistent PATH needed |
-| Devbox | Simple PATH addition | `eval` is unnecessary in devbox environments |
+In non-interactive shells, the setting has no direct effect:
 
-See the [shell startup process][shell-startup] for the full shell startup flow including deferred loading.
+- **Clean PATH**: Homebrew commands are available, but system commands with the same name win.
+- **PATH inherited from an interactive shell**: Homebrew keeps the place it has there.
+
+See the [shell startup process][shell-startup] for how PATH is built, and the [chezmoi data contract][chezmoi-data-contract-position] for how to change the setting.
 
 ## Domain Rules
 
@@ -98,8 +99,8 @@ See the [shell startup process][shell-startup] for the full shell startup flow i
 | Term | Definition |
 |------|-----------|
 | Agent sandbox feature | Per-profile launch-time access, such as `docker`, declared with `_nono_agent_enable` in an agent shell file |
-| Deferred brew loading | Pattern where Homebrew's shell environment setup is postponed from `.zshenv` to `.zshrc` on macOS |
 | Generic work profile | Shared work configuration at `~/.work/profile`, loaded for any employer |
+| Homebrew PATH placement | Where Homebrew's directories sit in PATH, which decides whether Homebrew or system commands win |
 | Specific work profile | Employer-specific configuration at `~/.work/{work_name}/profile` |
 | Work environment | The conditionally rendered and loaded work-specific dotfile configuration |
 | Work name | Short employer identifier (e.g., `sedg`) used in paths and environment variable prefixes |
@@ -107,6 +108,7 @@ See the [shell startup process][shell-startup] for the full shell startup flow i
 [shell-startup]: processes/shell-startup.md
 [work-env-loading]: processes/work-environment-loading.md
 [chezmoi-data-contract]: ../contracts/chezmoi-data.md
+[chezmoi-data-contract-position]: ../contracts/chezmoi-data.md#homebrew-path-position
 [agent-git-template]: ../../private_dot_config/git/agent.gitconfig.tmpl
 [common-git-template]: ../../private_dot_config/git/common.gitconfig.tmpl
 [agent-commit-signing]: processes/agent-commit-signing.md

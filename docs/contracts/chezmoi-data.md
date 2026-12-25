@@ -11,7 +11,7 @@ The installer supplies the machine-specific `data.*` values during installation.
 | Side | Implementation | Responsibility |
 |------|----------------|----------------|
 | Initial producer | [`installer/lib/dotfilesmanager.DotfilesData`][dotfiles-data] and [`chezmoi.ChezmoiManager.Initialize`][data-initializer] | Assemble installer state and map it to `data.*` keys in the TOML config |
-| Init-time producer | [`.chezmoi.toml.tmpl`][config-template] | Regenerate the config during `chezmoi init` while carrying forward the available template data |
+| Init-time producer | [`.chezmoi.toml.tmpl`][config-template] | Regenerate the config during `chezmoi init` while carrying forward the available template data and adding the default `system.brew_path_position` when it is missing |
 | Transport | `~/.config/chezmoi/chezmoi.toml` | Persist the data used for one or more chezmoi renders |
 | Consumers | `.chezmoiignore` and normal dotfile templates | Read `.personal.*`, `.system.*`, and other namespaces while deciding what to render |
 
@@ -19,7 +19,7 @@ Chezmoi's built-in `.chezmoi.*` values are not part of this shared data contract
 
 ### Init-Time Preservation
 
-For an existing installation, run `chezmoi init` or `chezmoi update --init` once to adopt the repository config template. The template builds a `data` table from `omit . "chezmoi"` and serializes it with `toToml`, so personal, work, GPG, and unknown custom data keys survive repeated initialization. A fresh init with no existing data writes no installer-specific data; it does not invent identity, work-environment, system, or GPG values.
+For an existing installation, run `chezmoi init` or `chezmoi update --init` once to adopt the repository config template. The template builds a `data` table from `omit . "chezmoi"` and serializes it with `toToml`, so personal, work, GPG, and unknown custom data keys survive repeated initialization. The template also sets `system.brew_path_position` to `first` when the key is missing and keeps an existing value. A fresh init with no existing data writes only that default; it does not invent identity, work-environment, GPG, or other system values.
 
 This preservation applies only to template data. Manually customized top-level config outside `data` is not carried forward; the template currently writes the preserved `data` plus `diff.exclude = ["scripts"]` and `gitHub.refreshPeriod = "168h"`. A normal `chezmoi apply` does not regenerate the config.
 
@@ -40,6 +40,7 @@ This preservation applies only to template data. Manually customized top-level c
 | TOML key | Template access | Presence | Producer source | Current consumers |
 |----------|-----------------|----------|-----------------|-------------------|
 | `data.system.shell` | `.system.shell` | Always in the install flow | `DotfilesSystemData.Shell` | No current source-template consumer |
+| `data.system.brew_path_position` | `.system.brew_path_position` | Always after an install or a `chezmoi init`; can be missing from a config that `chezmoi init` has not regenerated | `DotfilesSystemData.BrewPathPosition`, from the `--brew-path-position` flag; `.chezmoi.toml.tmpl` supplies the default | `dot_zshrc.tmpl` |
 | `data.system.work_generic_dotfiles_profile` | `.system.work_generic_dotfiles_profile` | Work environments only | `$HOME/.work/profile` | Main `.zshenv` and the work VPN setup script |
 | `data.system.work_specific_dotfiles_profile` | `.system.work_specific_dotfiles_profile` | Work environments only | `$HOME/.work/{work_name}/profile` | Generic work profile template |
 
@@ -59,6 +60,20 @@ When `personal.work_env` is `true`, the installer writes the work identity and b
 
 The installer writes the selected GPG key as `data.gpg.signing_key`. [`dot_gitconfig.tmpl`][gitconfig-template] reads `.gpg.signing_key` to set `user.signingkey`, and [`dot_zshrc.tmpl`][zshrc-template] reads it to define the `gpg-unlock` alias. Both templates guard on the presence of the `gpg` namespace, so a personal or work render without a selected key omits both blocks.
 
+## Homebrew PATH Position
+
+`system.brew_path_position` is `first` or `last`. The [dotfiles domain][domain-brew-placement] defines what each value means.
+
+- **Installer**: `--brew-path-position` sets the value and defaults to `first`. The installer rejects any other value before it changes the system. The flag does not depend on `--install-brew`.
+- **Template**: [`dot_zshrc.tmpl`][zshrc-template] uses `first` when the key is missing and fails to render on any value other than `first` or `last`.
+
+To change the value on an existing machine:
+
+1. Edit `brew_path_position` under `[data.system]` in `~/.config/chezmoi/chezmoi.toml`.
+2. Run `chezmoi apply`.
+
+Editing the generated config directly is safe for machine-specific `data` values, because `chezmoi init` preserves them. Change everything outside `data` through `.chezmoi.toml.tmpl`. Running the installer again rewrites the config from its flags, so pass `--brew-path-position` again to keep `last`.
+
 ## Change Rules
 
 Changes to this boundary are contract changes. Keep the producer and every consumer aligned in one change:
@@ -75,6 +90,7 @@ Installer-only concepts such as package resolution, display modes, shell source 
 [data-initializer]: ../../installer/lib/dotfilesmanager/chezmoi/data.go
 [config-template]: ../../.chezmoi.toml.tmpl
 [dotfiles-domain]: ../dotfiles/domain.md
+[domain-brew-placement]: ../dotfiles/domain.md#homebrew-path-placement
 [work-environment-loading]: ../dotfiles/processes/work-environment-loading.md
 [gitconfig-template]: ../../dot_gitconfig.tmpl
 [zshrc-template]: ../../dot_zshrc.tmpl
