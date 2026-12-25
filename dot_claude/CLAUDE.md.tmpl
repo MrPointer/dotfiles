@@ -19,7 +19,7 @@
   commands. The agent has its own search strategy - over-specifying the approach overrides it and defeats the purpose of
   delegation.
 - Use project/plugin-defined Claude worker names when available. For example, a Claude Go project might provide
-  `sonnet-go-worker`.
+  `go-worker`.
 - Prefer `SendMessage` to an already spawned suitable online worker after the first spawn instead of starting a fresh
   one.
 - Keep the coordinating agent focused on context gathering, orchestration, verification, and user communication. Edit

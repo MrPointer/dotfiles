@@ -59,5 +59,17 @@
 
 ## Context Gathering
 
-- Always use the cheapest model for exploring code.
+- Always explore code at size `s`, effort `low`.
 - When docs exist, always read them fully before re-exploring the code.
+
+## Agent Size And Effort
+
+- When dispatching an agent, name a worker plus a `size` and an `effort`, never a model. Each worker has a default model.
+- `size` (`s | m | l | xl`) is the model class. Choose it by how much the worker must correctly infer that the request
+  does not write down.
+- `effort` (`low | medium | high | xhigh | max`) is the reasoning depth. Choose it by how many steps the worker must
+  reason through before acting.
+- Pick the lowest of each that is enough. When either would do, prefer a smaller size at higher effort over a larger size
+  at lower effort.
+- If nothing in the environment resolves a size and effort to a model, the worker's default model runs. Report that the
+  requested size and effort were not applied, and never present the result as if they had been.

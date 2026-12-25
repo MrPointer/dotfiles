@@ -1,6 +1,6 @@
 ---
 name: authoring-human-readable-design-docs
-description: Drive authoring of a human-audience design document — a narrative that explains a settled design for a person to understand, not for an agent to execute — one section at a time with user review between chunks, delegating the writing to the mid-tier-technical-writer agent. Also drives standalone editing passes on such a doc (clarify, simplify, restructure, re-term). Use only when the user explicitly asks to write, draft, or edit a human-readable design doc, or to turn a brainstorm, decision log, or design notes into one. This is an opt-in, manually invoked workflow — do not trigger it automatically for general writing, editing, or documentation tasks. Not for planning or agent-targeted RFCs, execution plans, or reference documentation (domain, architecture, component, business-process); those have their own paths.
+description: Drive authoring of a human-audience design document — a narrative that explains a settled design for a person to understand, not for an agent to execute — one section at a time with user review between chunks, delegating the writing to the technical-writer agent. Also drives standalone editing passes on such a doc (clarify, simplify, restructure, re-term). Use only when the user explicitly asks to write, draft, or edit a human-readable design doc, or to turn a brainstorm, decision log, or design notes into one. This is an opt-in, manually invoked workflow — do not trigger it automatically for general writing, editing, or documentation tasks. Not for planning or agent-targeted RFCs, execution plans, or reference documentation (domain, architecture, component, business-process); those have their own paths.
 ---
 
 # Authoring Human-Readable Design Docs
@@ -17,8 +17,9 @@ and review worse — small chunks keep the user in control and catch drift early
 
 ## The agent that does the writing
 
-The `mid-tier-technical-writer` agent writes and edits the prose. The voice,
-tone, and wording rules live in that agent, not here — this skill orchestrates
+The `technical-writer` agent writes and edits the prose. Dispatch it at size `m`,
+effort `medium`. The voice, tone, and wording rules live in that agent, not
+here — this skill orchestrates
 and defers every writing decision to it. Do not write the document prose
 yourself in the coordinating session, and do not restate the agent's writing
 rules here; that only creates a second, drifting copy.

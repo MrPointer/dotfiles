@@ -8,28 +8,22 @@ Search project-local `.codex/agents/*.toml` before global `~/.codex/agents/*.tom
 
 Codex discovers TOML agent roles from these directories and applies each file as a role-specific configuration layer. Create a persistent custom agent rather than an ephemeral dispatch recipe.
 
-## Global Model Defaults
+## Default Model And Effort
 
-| Semantic tier | Model | Reasoning effort |
-|---|---|---|
-| `Cheapest` | `gpt-5.5` | `low` |
-| `Mid-tier` | `gpt-5.5` | `medium` |
-| `Most capable` | `gpt-5.6-sol` | `high` |
-
-An explicit project mapping overrides this table. Confirm the selected model and effort appear in the active Codex model catalog. If unavailable, stop and ask rather than changing tiers.
+The default is model `gpt-5.5` with reasoning effort `medium`. Confirm the selected model and effort appear in the active Codex model catalog. If unavailable, stop and ask rather than substituting another.
 
 ## Worker Template
 
-Create `{semantic-tier-slug}-{domain}-worker.toml` in the selected agent directory:
+Create `{domain}-worker.toml` in the selected agent directory:
 
 ```toml
-name = "{semantic-tier-slug}-{domain}-worker"
-description = "Use this {domain} implementation worker for work assigned to the {semantic-tier} model tier. It is intended for {bounded-purpose}."
+name = "{domain}-worker"
+description = "Use this {domain} implementation worker for {bounded-purpose}."
 model = "{model}"
 model_reasoning_effort = "{reasoning-effort}"
 sandbox_mode = "workspace-write"
 developer_instructions = """
-You are a {domain} implementation worker configured for the {semantic-tier} tier.
+You are a {domain} implementation worker.
 
 Use these required skills before working: {codex-skill-references}.
 

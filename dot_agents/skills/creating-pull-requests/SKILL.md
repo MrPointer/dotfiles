@@ -61,10 +61,10 @@ cold reader can tell, because it sees only the change.
    so the reader always gets git's own raw diff text, identical across machines. This file is
    the one source of truth for both the readers and your own later judgment — do not regenerate it.
    Delete the folder once the PR description is written.
-2. **Run the cheapest reader.** Spawn the `cheapest-pr-cold-reader` agent and give it **only
-   the absolute path** of the staged file, with the instruction to read it. Its only tool is
-   `Read`, and its instructions keep it on that one file, so the path is all it needs — do not
-   paste the diff into the prompt. It is also blind by design to author context — **NEVER**
+2. **Run the first reader.** Dispatch the `pr-cold-reader` agent at size `s`, effort `high`, and
+   give it **only the absolute path** of the staged file, with the instruction to read it. Its only
+   tool is `Read`, and its instructions keep it on that one file, so the path is all it needs — do
+   not paste the diff into the prompt. It is also blind by design to author context — **NEVER**
    give it the draft description, commit messages, any session context, or your own summary
    of or hints about the change; those are the author's narration, and once it sees them it
    can no longer tell you whether the *change itself* conveys the intent. It returns a
@@ -72,25 +72,29 @@ cold reader can tell, because it sees only the change.
    `design` changes (see [Kinds of change](#kinds-of-change)), an unranked list of
    `supporting` changes and, per ranked change, its inferred intent, a confidence level, and
    a `clear`/`unclear` verdict.
-3. **Escalate the residual.** Either of these requires the `mid-tier-pr-cold-reader` agent,
-   run on the same staged diff and equally blind:
-   - **Unclear ranked changes** — the cheapest reader marked a change in its ranking `unclear`,
+3. **Escalate the residual.** Either of these requires a second `pr-cold-reader` at size `m`,
+   effort `medium`, run on the same staged diff and equally blind. Spawn it as a fresh agent, never
+   by resuming the first one, so the two reads stay independent.
+   - **Unclear ranked changes** — the size `s` reader marked a change in its ranking `unclear`,
      whatever its kind. Unclear items in the unranked `supporting` list do not count. Knowing
      the reason yourself is not grounds for skipping this.
-   - **Size** — if the staged file is large enough to risk overflowing the cheapest reader's
-     context, route it to the mid tier *from the start*. Check the file's size (`wc -l`) up
-     front rather than spending a cheapest-tier read that cannot finish. Short of that, trust
-     the cheapest reader's coverage note: if it could not read the whole file, treat that
+   - **Size** — if the staged file is large enough to risk overflowing the size `s` reader's
+     context, route it to size `m` *from the start*. Check the file's size (`wc -l`) up
+     front rather than spending a size `s` read that cannot finish. Short of that, trust
+     the size `s` reader's coverage note: if it could not read the whole file, treat that
      like `unclear`.
 
-   A change the mid tier now reads as `clear` was a *capability* gap, not a genuine one —
-   treat it as clear. A change it still marks `unclear` is a **real gap**. If even the mid
-   tier reports it could not read the whole file, the diff is too large to cold-read
+   A change the size `m` reader now reads as `clear` was a *capability* gap, not a genuine one —
+   treat it as clear. A change it still marks `unclear` is a **real gap**. If even the size `m`
+   reader reports it could not read the whole file, the diff is too large to cold-read
    holistically: say so and split the PR rather than describe it from a partial read. Do not
    tell either reader about the other; each must form an independent impression.
 
-   When both readers ran, use the mid tier's report for everything that follows: its ranking,
-   kinds, and verdicts replace the cheapest reader's.
+   When both sizes ran, use the size `m` reader's report for everything that follows: its
+   ranking, kinds, and verdicts replace the size `s` reader's.
+
+   If size `m` could not be applied, report that. A second read on the same model does not prove
+   a gap is real, so do not treat its result as an escalated read.
 
 After the read, compare your [purpose sentence](#state-the-purpose) with the reader's
 top-ranked change. If they disagree, resolve that before writing.

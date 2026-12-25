@@ -6,30 +6,27 @@ Use this adapter only when Claude Code is the active runtime.
 
 Search project-local `.claude/agents/` before global `~/.claude/agents/`. Use `.claude/agents/` for project-local workers and `~/.claude/agents/` for explicitly requested global workers.
 
-## Global Model Defaults
+## Default Model And Effort
 
-| Semantic tier | Claude model alias |
-|---|---|
-| `Cheapest` | `haiku` |
-| `Mid-tier` | `sonnet` |
-| `Most capable` | `opus` |
+The default is model `sonnet` with effort `medium`. If the selected model is unavailable, stop and ask rather than substituting another.
 
-An explicit project mapping overrides this table. If the selected model is unavailable, stop and ask rather than changing tiers.
+The Agent tool's per-call `model` and `effort` override the file's defaults.
 
 ## Worker Template
 
-Create `.claude/agents/{semantic-tier-slug}-{domain}-worker.md`:
+Create `.claude/agents/{domain}-worker.md`:
 
 ```markdown
 ---
-name: {semantic-tier-slug}-{domain}-worker
-description: "Use this {domain} implementation worker for work assigned to the {semantic-tier} model tier. It is intended for {bounded-purpose}."
+name: {domain}-worker
+description: "Use this {domain} implementation worker for {bounded-purpose}."
 model: {model-alias}
+effort: {default-effort}
 skills:
   - {skill-id}
 ---
 
-You are a {domain} implementation worker configured for the {semantic-tier} tier.
+You are a {domain} implementation worker.
 
 {shared-worker-prompt-body}
 ```
@@ -48,5 +45,5 @@ Map capabilities to the smallest native tools that satisfy them:
 
 ## Validation And Discovery
 
-- Confirm valid YAML frontmatter, an explicit `model`, and exact skill IDs.
+- Confirm valid YAML frontmatter, an explicit `model` and `effort`, and exact skill IDs.
 - Newly created or modified Claude worker files are not discoverable in an already-running session. Tell the user clearly that the session must restart before dispatch.

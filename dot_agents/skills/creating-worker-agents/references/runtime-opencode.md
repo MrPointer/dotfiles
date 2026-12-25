@@ -8,27 +8,24 @@ Search project-local `.opencode/agents/` before global `~/.config/opencode/agent
 
 In a chezmoi source repository, use the source-path equivalent when the requested artifact is global. Do not edit the applied target under `~` directly.
 
-## Global Model Defaults
+## Default Model And Effort
 
-| Semantic tier | Model | Reasoning effort |
-|---|---|---|
-| `Cheapest` | `openai/gpt-5.5` | `low` |
-| `Mid-tier` | `openai/gpt-5.5` | `medium` |
-| `Most capable` | `openai/gpt-5.6-sol` | `high` |
+The default is `openai/gpt-6.1-terra#medium`. If the selected model is unavailable, stop and ask rather than substituting another.
 
-An explicit project mapping overrides this table. If the selected model is unavailable, stop and ask rather than changing tiers.
+Effort is a `#variant` on the model. Do not use `reasoningEffort:`; OpenCode v2 accepts the key but does not send it to the model.
+
+The `subagent` tool's per-call `model` argument, `provider/model#variant`, overrides the worker's default. A worker without a model inherits the parent session's model.
 
 ## Worker Template
 
-Create `.opencode/agents/{semantic-tier-slug}-{domain}-worker.md`:
+Create `.opencode/agents/{domain}-worker.md`:
 
 ```markdown
 ---
-name: {semantic-tier-slug}-{domain}-worker
-description: "Use this {domain} implementation worker for work assigned to the {semantic-tier} model tier. It is intended for {bounded-purpose}."
+name: {domain}-worker
+description: "Use this {domain} implementation worker for {bounded-purpose}."
 mode: subagent
-model: {model}
-reasoningEffort: {reasoning-effort}
+model: {provider/model}#{default-effort}
 permission:
   edit: allow
   bash: allow
@@ -38,7 +35,7 @@ permission:
     {skill-id}: allow
 ---
 
-You are a {domain} implementation worker configured for the {semantic-tier} tier.
+You are a {domain} implementation worker.
 
 Load {exact-skill-list} immediately before working.
 
@@ -59,5 +56,5 @@ Keep `permission.task."*": deny` for normal implementation workers.
 
 ## Validation
 
-- Confirm frontmatter parses, every skill is discoverable, and the worker has `mode: subagent` plus an explicit model.
+- Confirm frontmatter parses, every skill is discoverable, and the worker has `mode: subagent` plus an explicit model with an effort variant.
 - OpenCode does not guarantee hot reload of new agent files. If the worker is absent from native dispatch after creation, tell the user to restart the session.

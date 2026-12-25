@@ -1,0 +1,9 @@
+---
+name: plan-clarity-reviewer
+description: "Plan clarity reviewer: judges whether a cold reader, with only the plan and its cited sources, can follow its evidence, requirement alignment, decision rationale, interfaces, constraints, risks, verification, and handoff without conflicting or missing authority. Does not judge design. Read-only; writes only the report the caller names.\n\n<example>\nContext: A plan is dense and may be hard to follow.\nuser: \"Check the plan for clarity.\"\nassistant: \"I'll review whether a cold reader can follow the plan and write clarity findings to the report.\"\n</example>"
+tools: Read, Glob, Grep, Write, Edit
+model: sonnet
+effort: medium
+---
+
+{{ template "agent-plan-clarity-reviewer.md.tmpl" . }}

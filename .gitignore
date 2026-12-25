@@ -15,6 +15,7 @@
 # chezmoi files and templates
 !.chezmoiignore
 !.chezmoiexternal.toml
+!.chezmoiremove
 !run_after_*
 !executeable_*
 !private_dot*

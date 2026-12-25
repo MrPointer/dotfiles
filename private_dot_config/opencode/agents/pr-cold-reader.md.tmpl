@@ -1,0 +1,17 @@
+---
+name: pr-cold-reader
+description: Use this PR cold-reader for an independent read of a PR diff, with no access to the author's context.
+mode: subagent
+model: openai/gpt-6-luna
+permission:
+  edit: deny
+  bash: deny
+  read: allow
+  webfetch: deny
+  task:
+    "*": deny
+  skill:
+    "*": deny
+---
+
+{{ template "agent-pr-cold-reader.md.tmpl" . -}}

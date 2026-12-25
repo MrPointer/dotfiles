@@ -1,11 +1,11 @@
 ---
 name: creating-worker-agents
-description: Create, repair, or update implementation worker agents and runtime bindings. Use whenever the user asks to add a project-local or global implementation worker or custom subagent, a repository lacks a worker for a model tier or technical domain, workers should follow a consistent template, or an existing worker has the wrong model, skills, permissions, or discoverability. Supports OpenCode, Claude Code, and Codex. Do not use for reviewer agents.
+description: Create, repair, or update implementation worker agents and runtime bindings. Use whenever the user asks to add a project-local or global implementation worker or custom subagent, a repository lacks a worker for a technical domain, workers should follow a consistent template, or an existing worker has the wrong model, skills, permissions, or discoverability. Supports OpenCode, Claude Code, and Codex. Do not use for reviewer agents.
 ---
 
 # Creating Worker Agents
 
-Create thin, reusable implementation workers that encode runtime identity, concrete model, skills, and permissions.
+Create thin, reusable implementation workers that encode runtime identity, default model and effort, skills, and permissions.
 
 ## Scope
 
@@ -27,19 +27,28 @@ Derive these values from the user's request, existing worker conventions, and th
 
 | Input | Requirement |
 |---|---|
-| Semantic tier | Exactly one of `Cheapest`, `Mid-tier`, or `Most capable` |
 | Domain | A short stable label derived from the work and required skills |
 | Required skills | Exact discoverable skill IDs; never descriptions or guessed aliases |
 | Required capabilities | Normally `read`, `edit`, and `shell`; ask before omitting one because implementation verification commonly needs all three |
 | Worker purpose | The bounded implementation domain the worker should cover |
+| Default model | From the user's request, else the project's explicit convention, else the active adapter's default |
+| Default effort | Same order of sources as the default model |
 
-Do not create a worker if the tier, exact skills, or required capabilities are unresolved. Ask one focused question rather than guessing.
+Do not create a worker if the exact skills or required capabilities are unresolved. Ask one focused question rather than guessing.
 
-## Global Model Defaults
-
-Use the active runtime adapter's defaults when the project has no explicit tier mapping. A project-local explicit mapping wins. Existing workers are evidence only when their tier is explicit; never infer a tier from model reputation or observed output.
+## Model Availability
 
 Do not silently substitute a different model when a default is unavailable. Report the unavailable binding and ask the user to choose a replacement.
+
+## Dispatching Agents
+
+These rules apply to every skill that dispatches agents, not only to this one.
+
+- Name a worker plus a `size` and an `effort`, never a model. Each worker file has a default model.
+- `size` (`s | m | l | xl`) is the model class. Choose it by how much the worker must correctly infer that the request does not write down.
+- `effort` (`low | medium | high | xhigh | max`) is the reasoning depth. Choose it by how many steps the worker must reason through before acting.
+- Pick the lowest of each that is enough. When either would do, prefer a smaller size at higher effort over a larger size at lower effort.
+- If nothing in the environment resolves a size and effort to a model, the worker's default model runs. Report that the requested size and effort were not applied, and never present the result as if they had been.
 
 ## Workflow
 
@@ -54,8 +63,7 @@ Use the active runtime adapter to inspect project-local workers before global wo
 A worker is eligible only when all of these match:
 
 - its purpose covers the implementation domain;
-- its explicit semantic tier matches the requested tier;
-- its concrete model source is unambiguous;
+- its default model source is unambiguous;
 - it can load every exact required skill;
 - its effective permissions cover every required capability without unsafe unrelated grants;
 - it is invokable through the runtime's native worker mechanism.
@@ -64,21 +72,17 @@ If exactly one eligible worker exists, reuse it. If multiple eligible workers ex
 
 ### 3. Decide Whether To Repair Or Create
 
-Repair an existing project-local worker only when its intended domain and tier already match and the change preserves its other known consumers. Otherwise create a new project-local worker. Do not modify a global worker to satisfy one repository unless the user explicitly requests a global change.
+Repair an existing project-local worker only when its intended domain already matches and the change preserves its other known consumers. Otherwise create a new project-local worker. Do not modify a global worker to satisfy one repository unless the user explicitly requests a global change.
 
-Use `{semantic-tier-slug}-{domain}-worker` names with these semantic tier slugs:
+Use `{domain}-worker` names, with one worker per domain.
 
-- `cheapest`
-- `mid-tier`
-- `most-capable`
-
-Keep provider and model identifiers out of the worker name. The explicit model belongs inside the runtime definition so the implementation can change without renaming the worker.
+Keep size, provider, and model identifiers out of the worker name. The default model belongs inside the runtime definition so it can change without renaming the worker.
 
 Keep the domain short and skill-oriented, such as `frontend`, `backend`, `go`, `zsh`, `docs`, or `database`.
 
 ### 4. Render The Runtime Binding
 
-Follow the selected adapter's template so the new or repaired worker satisfies every eligibility criterion from step 2. Set an explicit model and, when the runtime supports it, reasoning effort. Append the canonical prompt body from [assets/shared-worker-prompt.md](assets/shared-worker-prompt.md) after the runtime-specific role and skill-loading instructions.
+Follow the selected adapter's template so the new or repaired worker satisfies every eligibility criterion from step 2. Set an explicit default model and, when the runtime supports it, a default effort. Append the canonical prompt body from [assets/shared-worker-prompt.md](assets/shared-worker-prompt.md) after the runtime-specific role and skill-loading instructions.
 
 ### 5. Validate Discovery
 
@@ -91,7 +95,7 @@ If the runtime does not hot-reload worker definitions, tell the user exactly wha
 Report:
 
 - reused, repaired, or created binding identity;
-- semantic tier and concrete model;
+- default model and default effort;
 - exact skills and effective capabilities;
 - definition path;
 - validation performed;

@@ -1,0 +1,23 @@
+# Remove agents this repo no longer provides.
+.claude/agents/cheapest-pr-cold-reader.md
+.claude/agents/mid-tier-pr-cold-reader.md
+.claude/agents/mid-tier-technical-writer.md
+.claude/agents/code-refactor-master.md
+.claude/agents/refactor-planner.md
+.claude/agents/mid-tier-plan-clarity-reviewer.md
+.claude/agents/mid-tier-plan-overview-fidelity-reviewer.md
+.claude/agents/mid-tier-tasks-fidelity-reviewer.md
+.claude/agents/most-capable-component-docs-reviewer.md
+.claude/agents/most-capable-plan-design-reviewer.md
+.claude/agents/most-capable-tasks-executability-reviewer.md
+.config/opencode/agents/cheapest-pr-cold-reader.md
+.config/opencode/agents/mid-tier-pr-cold-reader.md
+.config/opencode/agents/mid-tier-technical-writer.md
+.config/opencode/agents/code-refactor-master.md
+.config/opencode/agents/refactor-planner.md
+.config/opencode/agents/mid-tier-plan-clarity-reviewer.md
+.config/opencode/agents/mid-tier-plan-overview-fidelity-reviewer.md
+.config/opencode/agents/mid-tier-tasks-fidelity-reviewer.md
+.config/opencode/agents/most-capable-component-docs-reviewer.md
+.config/opencode/agents/most-capable-plan-design-reviewer.md
+.config/opencode/agents/most-capable-tasks-executability-reviewer.md

@@ -1,0 +1,16 @@
+---
+name: component-docs-reviewer
+description: "Component-documentation reviewer: after final integrated code, finds existing component docs that a changed component, interface, or behavior made stale, incomplete, or contradictory. Repairs only when the caller authorizes, as a separate step.\n\n<example>\nContext: A feature's implementation is integrated and complete.\nuser: \"Review the docs affected by the finished feature.\"\nassistant: \"I'll identify component docs made stale by the final code and write findings to the report.\"\n</example>"
+mode: subagent
+model: openai/gpt-6.2-sol#medium
+permission:
+  edit: allow
+  bash: deny
+  webfetch: deny
+  task:
+    "*": deny
+  skill:
+    "*": deny
+---
+
+{{ template "agent-component-docs-reviewer.md.tmpl" . }}

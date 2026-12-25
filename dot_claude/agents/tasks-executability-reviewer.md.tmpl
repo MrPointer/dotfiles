@@ -1,0 +1,9 @@
+---
+name: tasks-executability-reviewer
+description: "Task executability reviewer: judges whether isolated workers can execute a task package as written (decomposition, dependency graph, file ownership and concurrency, producer/consumer contracts, size, effort, and skills, test approach, acceptance, verification, handoff).\n\n<example>\nContext: A task package needs an executability check before work starts.\nuser: \"Review the task package for executability.\"\nassistant: \"I'll check decomposition, dependencies, and testable work, then write executability findings to the report.\"\n</example>"
+tools: Read, Glob, Grep, Write, Edit
+model: opus
+effort: medium
+---
+
+{{ template "agent-tasks-executability-reviewer.md.tmpl" . }}
