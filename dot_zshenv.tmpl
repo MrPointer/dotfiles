@@ -28,6 +28,13 @@ path+=(
     "$HOME/.bun/bin"(N-/)
     "$HOME/go/bin"(N-/)
 )
+
+# mbx's Cargo shim must come before the real cargo in ~/.cargo/bin.
+path=(
+    "$HOME/Library/Application Support/mbx/bin"(N-/) # macOS
+    "$HOME/.local/share/mbx/bin"(N-/)                # Linux
+    $path
+)
 export PATH
 
 {{ if (eq .chezmoi.os "linux") -}}

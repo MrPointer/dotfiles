@@ -25,7 +25,8 @@ flowchart TD
         A[Set base PATH] --> B[Set BREW_HOME]
         B --> C[Append existing Homebrew directories]
         C --> E[Append toolchain PATHs]
-        E --> F{Linux + mold?}
+        E --> E1[Prepend mbx Cargo shim]
+        E1 --> F{Linux + mold?}
         F -- Yes --> F1[Set RUSTFLAGS for mold]
         F -- No --> G
         F1 --> G{work_env?}
@@ -82,8 +83,9 @@ flowchart TD
    - macOS: `/opt/homebrew`
 3. **Append Homebrew directories** — Add Homebrew's `bin` and `sbin` to the end of PATH, each only if the directory exists. This step does not run `brew`. Appending never reorders directories already in PATH, such as an active Python virtual environment.
 4. **Append toolchain PATHs** — Add `~/.cargo/bin`, `~/.bun/bin`, and `~/go/bin` to the end of PATH, each only if the directory exists. Existing commands keep precedence over packages installed there.
-5. **Set up Rust linker** — On Linux with mold available, configure `RUSTFLAGS` to use mold
-6. **Load work environment** — If `personal.work_env` is true, see the [work environment loading process][work-env-loading]
+5. **Prepend the mbx Cargo shim** — Add mbx's shim directory to the front of PATH if it exists: `~/Library/Application Support/mbx/bin` on macOS, `~/.local/share/mbx/bin` on Linux. The shim is a `cargo` command that runs builds through the mbx build cache, so it must come before `~/.cargo/bin`.
+6. **Set up Rust linker** — On Linux with mold available, configure `RUSTFLAGS` to use mold
+7. **Load work environment** — If `personal.work_env` is true, see the [work environment loading process][work-env-loading]
 
 ### Between the Files (macOS Login Shells)
 
@@ -128,7 +130,7 @@ flowchart TD
 #### Work profile not readable
 
 - **Trigger**: `work_env` is true but the profile file doesn't exist or isn't readable
-- **At step**: `.zshenv` step 6
+- **At step**: `.zshenv` step 7
 - **Handling**: The `[[ -r ... ]]` guard skips sourcing. Shell starts without work config.
 - **User impact**: Work-specific environment variables and paths won't be set. Run the installer with `--work-env` to regenerate.
 

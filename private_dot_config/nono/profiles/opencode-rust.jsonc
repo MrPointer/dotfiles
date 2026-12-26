@@ -7,5 +7,15 @@
    "meta": {
       "name": "opencode-rust",
       "description": "Profile for developing Rust applications with OpenCode"
+   },
+   "filesystem": {
+      "allow": [
+         "$XDG_CACHE_HOME/mbx" // mbx build cache on Linux; macOS uses ~/Library/Caches, already granted
+      ],
+      "read": [
+         "$HOME/Library/Application Support/mbx", // mbx Cargo shim and config on macOS
+         "$XDG_DATA_HOME/mbx", // mbx Cargo shim on Linux
+         "$XDG_CONFIG_HOME/mbx" // mbx config on Linux
+      ]
    }
 }
