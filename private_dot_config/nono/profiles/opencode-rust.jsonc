@@ -16,6 +16,9 @@
          "$HOME/Library/Application Support/mbx", // mbx Cargo shim and config on macOS
          "$XDG_DATA_HOME/mbx", // mbx Cargo shim on Linux
          "$XDG_CONFIG_HOME/mbx" // mbx config on Linux
+      ],
+      "unix_socket_subtree_bind": [
+         "$HOME/.cache/opencode/tmp" // mbx creates its socket in a new subdirectory of OpenCode's $TMPDIR
       ]
    }
 }
