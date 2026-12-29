@@ -37,6 +37,13 @@ Do not rely solely on commit messages. Read the actual changes.
 
 All PR content must describe the net change from the base branch to `HEAD`. Do not describe intermediate implementation steps, temporary refactors made during the session, or changes elsewhere in the worktree that are not part of the branch diff.
 
+## State the Purpose
+
+Before the cold read, write one sentence stating the PR's purpose. Take it from what the
+user asked for or from the linked issue, not from commit subjects. State what is possible or
+fixed now, not how. For a PR that is itself internal (a refactor, CI, tests), the purpose is
+the internal result. **NEVER** give this sentence to a reader.
+
 ## Cold-Read the Diff
 
 Before writing the description, get an unpoisoned read of the change. You carry the whole
@@ -61,11 +68,15 @@ cold reader can tell, because it sees only the change.
    give it the draft description, commit messages, any session context, or your own summary
    of or hints about the change; those are the author's narration, and once it sees them it
    can no longer tell you whether the *change itself* conveys the intent. It returns a
-   coverage note (whether it read the whole file), a significance ranking plus, per key
-   change, its inferred intent, a confidence level, and a `clear`/`unclear` verdict.
-3. **Escalate the residual.** Two things send work to the `mid-tier-pr-cold-reader` agent,
+   coverage note (whether it read the whole file), a significance ranking of `behavior` and
+   `design` changes (see [Kinds of change](#kinds-of-change)), an unranked list of
+   `supporting` changes and, per ranked change, its inferred intent, a confidence level, and
+   a `clear`/`unclear` verdict.
+3. **Escalate the residual.** Either of these requires the `mid-tier-pr-cold-reader` agent,
    run on the same staged diff and equally blind:
-   - **Unclear items** — any change the cheapest reader marked `unclear`.
+   - **Unclear ranked changes** — the cheapest reader marked a `behavior` or `design` change
+     `unclear`. Unclear `supporting` items do not count. Knowing the reason yourself is not
+     grounds for skipping this.
    - **Size** — if the staged file is large enough to risk overflowing the cheapest reader's
      context, route it to the mid tier *from the start*. Check the file's size (`wc -l`) up
      front rather than spending a cheapest-tier read that cannot finish. Short of that, trust
@@ -73,67 +84,102 @@ cold reader can tell, because it sees only the change.
      like `unclear`.
 
    A change the mid tier now reads as `clear` was a *capability* gap, not a genuine one —
-   treat it as clear. A change it still marks `unclear` is a **real gap** — the trigger to
-   add rationale (below). If even the mid tier reports it could not read the whole file, the
-   diff is too large to cold-read holistically: say so and split the PR rather than describe
-   it from a partial read. Do not tell either reader about the other; each must form an independent
-   impression.
+   treat it as clear. A change it still marks `unclear` is a **real gap**. If even the mid
+   tier reports it could not read the whole file, the diff is too large to cold-read
+   holistically: say so and split the PR rather than describe it from a partial read. Do not
+   tell either reader about the other; each must form an independent impression.
 
-Then let that read drive the description:
+   When both readers ran, use the mid tier's report for everything that follows: its ranking,
+   kinds, and verdicts replace the cheapest reader's.
 
-- **Key Decisions come from the reader's significance ranking**, not your memory of what was
-  hard. A fresh reader's sense of what matters is the reviewer's sense; yours is skewed toward
-  whatever you wrestled with. Because the reader never saw the session, its ranking cannot
-  carry interim-decision noise — that noise exists only in your head.
-- **Add rationale where the read is `unclear`.** A real gap is the strongest signal a reviewer
-  needs the why, and you — having lived the change — can supply it. A `clear` change is still
-  surfaced if significant, but stated lean; it already carries its own why, so do not pad it.
+After the read, compare your [purpose sentence](#state-the-purpose) with the reader's
+top-ranked change. If they disagree, resolve that before writing.
+
+### Kinds of change
+
+- `behavior`: changes what people or programs that use the project can do or will see.
+- `design`: an internal choice that shapes how the change works, such as structure, data
+  flow, component boundaries, contracts, or a trade-off. Test: without knowing it, a
+  reviewer could not follow the core of the diff, or would question the approach.
+- `supporting`: everything else, such as tests and test helpers, fixtures, mechanical
+  refactors, docs kept in sync, schema or dependency refreshes. An addition that nothing in
+  the diff uses and that has no visible link to the other changes is also `supporting`.
+  Test-only code is always `supporting`, however elaborate, unless testing is what the PR is
+  for.
+
+### Write from the read
+
+- **Choose Key Decisions from the ranked list only**, `behavior` and `design` alike. A fresh
+  reader's sense of what matters is the reviewer's; yours is skewed toward whatever you
+  wrestled with. How many `design` items to include follows the PR's size and complexity: a
+  small PR may need none, a large one usually needs the choices that explain its core. Fold
+  a lower-ranked item into a related section or a Before & After row, or leave it out.
+- **`supporting` changes get no section**, unless they are the PR's purpose.
+- **`unclear` decides how much explanation a chosen item gets**, never whether an item gets a
+  section. An `unclear` item needs its why, and you — having lived the change — can supply
+  it. A `clear` one already carries its own why, so state it lean.
   **NEVER FABRICATE MOTIVATION.** If you genuinely don't know why a change was made either,
   surface it plainly or flag it — do NOT invent a rationale to fill the gap. A made-up "why"
   is worse than none: it misleads the reviewer with false confidence and is exactly the kind
   of leak this whole step exists to prevent.
-- **Elevate only what is in the diff.** You may promote a change the reader underweighted when
-  its impact isn't visible in the diff (a one-line flag flip with outsized effect). You may
-  **not** introduce anything absent from the diff — an interim decision that lives only in your
-  memory is exactly the leak this step exists to prevent.
+- **Elevate only what is in the diff.** Anything absent from it — an interim decision that
+  lives only in your memory — stays out. You may promote a change the reader ranked low or
+  listed as `supporting` when its impact isn't visible in the diff (a one-line flag flip with
+  outsized effect). Record the reason in the [ranking table](#show-the-ranking-table). Time
+  spent on it in the session is not a reason.
 - **Correct a confident-but-wrong read** against what you actually know.
+
+## Show the Ranking Table
+
+Required before creating the PR. Show the user a short table in the conversation, never in
+the PR body, covering every ranked item:
+
+| Rank | Change | Kind | Where it went |
+|------|--------|------|---------------|
+
+"Where it went" is one of: title/summary, own section, folded into X, table row, left out.
+Below the table, name any section with no ranked item behind it, with its reason, and any
+step of this skill you skipped, with its reason.
+
+Build the table before writing the body, then check the title, summary, and sections against
+it. It is informational: do not wait for approval unless the user asked to review first.
 
 ## Title
 
 Format: `<type>: <short description>`
 
 - **Type** - one of: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`, `perf`.
-- **Description** - a short phrase (lowercase, no trailing period) that captures the change from the reviewer's perspective. Aim for under 72 characters total.
+- **Description** - a short phrase (lowercase, no trailing period) that states the [purpose](#state-the-purpose), not the mechanism. Do not copy a commit subject without checking it against the purpose. Aim for under 72 characters total.
 
 Examples:
 - `feat: add support for local user accounts`
 - `fix: prevent duplicate webhook deliveries on retry`
 - `refactor: extract payment validation into dedicated service`
 
+Write `feat: add support for OpenCode`, not `feat: resolve OpenCode models from its live model list`.
+
 ## Description Structure
 
-Start from [assets/pr-description-template.md](assets/pr-description-template.md) and fill in the three sections. The template carries the section order, the section headings (`📝 Summary` and `🔄 Before & After` keep a fixed emoji; `## Key Decisions` stays plain and lets each decision carry its own — see below), the table shape, and a placeholder describing *what* belongs in each section — including the whole Summary, which needs no more guidance than its placeholder gives.
+Start from [assets/pr-description-template.md](assets/pr-description-template.md) and fill in the three sections. The template carries the section order, the section headings (`📝 Summary` and `🔄 Before & After` keep a fixed emoji; `## Key Decisions` stays plain and lets each decision carry its own — see below), the table shape, and a placeholder describing *what* belongs in each section.
 
 Some platforms cap the description length or write emoji differently (see the platform
 reference). When there is a limit, keep the body concise enough to stay under it.
 
 What the placeholders can't carry is *judgment* — when something is worth calling out and how to reason about it. That is what the rest of this section adds.
 
+### Summary
+
+The first sentence states the [purpose](#state-the-purpose). Then give the approach in a sentence or so, only as far as a reviewer needs it.
+
 ### Key Decisions
 
-The placeholder already asks for one `###` sub-heading per significant area, and notes that a change worth no more than a bullet doesn't belong here.
+Each chosen item gets one `###` sub-heading; [Write from the read](#write-from-the-read) says which items qualify. A `design` section explains the choice and its consequence, not the code. Choices that often need one are non-obvious trade-offs, deviations from existing patterns, and anything a reviewer would question.
 
 Give each decision a *live* emoji cue. The section heading itself stays plain — `## Key Decisions`, no fixed emoji — because a stock emoji says nothing about *this* PR and can actively mislead: a 🔑 reads as *security keys*, which is noise on most PRs and destroys the signal on a PR that genuinely is about keys. The signal belongs one level down. Prefix each decision's `###` sub-heading with one or more emojis chosen for *that* decision — a globe 🌍 for timezone or locale work, a database 🗄️ for storage, a broom 🧹 for a cleanup — so a reviewer skimming the list gets the gist of each entry at a glance. One emoji is usually enough; add a second only when it genuinely sharpens the meaning. Skip the emoji rather than reach for a vague one — a generic ⚙️ on every heading is as meaningless as a stock 🔑.
 
 Do not explain the order you made changes during the session unless that order is visible in the final branch state and matters to the reviewer.
 
-The [cold read](#cold-read-the-diff) already located where rationale is needed — the changes it marked `unclear`. The cases below are the usual shapes those take:
-- The PR makes internal refactors or restructuring choices that are self-contained (not driven by the issue)
-- Non-obvious trade-offs or alternative approaches were considered
-- The change deviates from prior patterns or conventions
-- A reviewer would question the approach without explanation
-
-Example:
+Example, with one `behavior` and one `design` decision:
 
 ```
 ## Key Decisions
@@ -147,7 +193,7 @@ Compiled the IANA timezone database into the binary rather than reading the host
 
 ### Before & After
 
-The placeholder covers the table shape and cell style. Its purpose is to show the net effect — one row per meaningful area — so a reviewer grasps the change without reading every line of the diff. Every row compares the base branch state to the final branch state; never use intermediate states from the implementation process. Example:
+The placeholder covers the table shape and cell style. Its purpose is to show the net effect — one row per meaningful area — so a reviewer grasps the change without reading every line of the diff. Every row compares the base branch state to the final branch state; never use intermediate states from the implementation process. Favor differences a user or calling program can observe; add an internal row only for an included `design` item. Example:
 
 ```
 ## 🔄 Before & After
@@ -155,8 +201,9 @@ The placeholder covers the table shape and cell style. Its purpose is to show th
 | Area | Before | After |
 |------|--------|-------|
 | User creation | Only OAuth providers supported | Local username/password accounts available |
-| Validation | Inline in HTTP handler | Extracted to `validation.Service` |
 | Retry behavior | Webhooks re-sent on any failure | Idempotency key prevents duplicate delivery |
+| User timezone | Guessed from browser locale | Set explicitly by the user |
+| Timezone data | Host zoneinfo files | Compiled into the binary |
 ```
 
 ### Issue Link (conditional)
@@ -269,9 +316,10 @@ merge is left to you.
 
 ## Creating the PR
 
-1. Assemble the body from `assets/pr-description-template.md` with the sections filled in and
+1. [Show the ranking table](#show-the-ranking-table).
+2. Assemble the body from `assets/pr-description-template.md` with the sections filled in and
    the link-definitions block at the bottom.
-2. Follow the **Creating the PR** section of the platform reference for the exact create
+3. Follow the **Creating the PR** section of the platform reference for the exact create
    command and any platform flags.
 
 ## Anti-Patterns
@@ -279,6 +327,8 @@ merge is left to you.
 - **Restating commits** - the commit log is one click away; the description should add context the commits lack.
 - **Describing session history instead of branch diff** - PR text must reflect `base...HEAD`, not the sequence of edits made while implementing the change.
 - **Claiming a stacked PR's parent changes as your own** - diff against the parent branch, not the trunk, so the description covers only this PR's net change (see [Stacked PRs](#stacked-prs)).
+- **Promoting a session topic over the reader's ranking** - effort spent on something does not make it matter to the reviewer.
+- **Naming the mechanism in the title** - state the purpose (see [Title](#title)).
 - **Listing every file changed** - the diff view exists for this; focus on *what* and *why*, not *where*.
 - **Vague summaries** - "various improvements" or "refactor code" tells the reviewer nothing.
 - **Ignoring a platform's length limit** - when the platform caps description length, trim detail before creating the PR; summarize and collapse lower-value decisions instead of overflowing.
