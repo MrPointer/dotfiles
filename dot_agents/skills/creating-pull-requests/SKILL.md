@@ -74,9 +74,9 @@ cold reader can tell, because it sees only the change.
    a `clear`/`unclear` verdict.
 3. **Escalate the residual.** Either of these requires the `mid-tier-pr-cold-reader` agent,
    run on the same staged diff and equally blind:
-   - **Unclear ranked changes** — the cheapest reader marked a `behavior` or `design` change
-     `unclear`. Unclear `supporting` items do not count. Knowing the reason yourself is not
-     grounds for skipping this.
+   - **Unclear ranked changes** — the cheapest reader marked a change in its ranking `unclear`,
+     whatever its kind. Unclear items in the unranked `supporting` list do not count. Knowing
+     the reason yourself is not grounds for skipping this.
    - **Size** — if the staged file is large enough to risk overflowing the cheapest reader's
      context, route it to the mid tier *from the start*. Check the file's size (`wc -l`) up
      front rather than spending a cheapest-tier read that cannot finish. Short of that, trust
@@ -131,8 +131,10 @@ top-ranked change. If they disagree, resolve that before writing.
 
 ## Show the Ranking Table
 
-Required before creating the PR. Show the user a short table in the conversation, never in
-the PR body, covering every ranked item:
+Required for every PR. Build a short table before writing the body, and show it to the user in
+the final reply that reports the PR. Text posted between tool calls may never reach the user,
+so showing it only there does not count. The table never goes in the PR body. It covers every
+ranked item, plus any promoted `supporting` change, with "promoted" as its rank:
 
 | Rank | Change | Kind | Where it went |
 |------|--------|------|---------------|
@@ -141,8 +143,9 @@ the PR body, covering every ranked item:
 Below the table, name any section with no ranked item behind it, with its reason, and any
 step of this skill you skipped, with its reason.
 
-Build the table before writing the body, then check the title, summary, and sections against
-it. It is informational: do not wait for approval unless the user asked to review first.
+Check the title, summary, and sections against the table before creating the PR. It is
+informational: do not wait for approval unless the user asked to review first. In that case,
+show the table and the draft, and stop there until they answer.
 
 ## Title
 
@@ -316,11 +319,12 @@ merge is left to you.
 
 ## Creating the PR
 
-1. [Show the ranking table](#show-the-ranking-table).
+1. Build the [ranking table](#show-the-ranking-table).
 2. Assemble the body from `assets/pr-description-template.md` with the sections filled in and
    the link-definitions block at the bottom.
 3. Follow the **Creating the PR** section of the platform reference for the exact create
    command and any platform flags.
+4. Report the PR to the user, with the ranking table in that same reply.
 
 ## Anti-Patterns
 
