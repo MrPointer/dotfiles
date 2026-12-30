@@ -4,8 +4,11 @@
 # Claude Code owns this file and writes to it (theme, model, permissions, its
 # own hooks). chezmoi must not clobber it. This script receives the current
 # target contents on stdin and prints the desired contents on stdout, so it
-# only ever ensures our UserPromptSubmit hooks and our Bash PreToolUse guard and
-# leaves every other key alone.
+# only ever ensures our UserPromptSubmit hooks, our Bash PreToolUse guard,
+# syncClaudeAiSkills, and enableArtifact, and leaves every other key alone.
+#
+# syncClaudeAiSkills and enableArtifact are always false: synced claude.ai skill
+# descriptions and the artifact tools add to the startup context of every session.
 #
 # It is idempotent: a hook of ours that is already registered stays where it
 # is, and only missing ones are appended. Extra copies of our hooks are removed
@@ -53,4 +56,6 @@ printf '%s' "$current" | jq --args '
         + [{matcher: "Bash", hooks: [{type: "command", command: $cmd}]}]
       end
   )
+  | .syncClaudeAiSkills = false
+  | .enableArtifact = false
 '
