@@ -3,6 +3,29 @@
 # calling any launcher function below.
 _nono_agent_enable opencode-chezmoi docker
 
+# Sets `reply` to the given OpenCode arguments, with --standalone added when they
+# start a session. OpenCode's shared background server runs the tools of every
+# session that connects to it, inside the sandbox of whichever process started
+# it. A private server keeps each session in the sandbox of its own profile.
+# Management commands stay unchanged, because several of them reject the flag.
+function _opencode_session_args() {
+  reply=("$@")
+
+  local arg
+  for arg in "$@"; do
+    case "$arg" in
+      --) break ;;
+      --standalone|--standalone=*|--server|--server=*) return 0 ;;
+    esac
+  done
+
+  case "${1:-}" in
+    api|auth|debug|login|machine|mcp|models|pair|plugin|reload|serve|service|session|stats|uninstall|upgrade) ;;
+    run|mini) reply=("$1" --standalone "${@:2}") ;;
+    *) reply=(--standalone "$@") ;;
+  esac
+}
+
 function _opencode_nono() {
   local profile="$1"
   shift
@@ -12,6 +35,10 @@ function _opencode_nono() {
     shift
     command_name="$HOME/.agents/shell/opencode-acp"
     local -x NONO_AGENT_ACP=1
+  else
+    local -a reply
+    _opencode_session_args "$@"
+    set -- "${reply[@]}"
   fi
 
   _nono_agent_run \
