@@ -1,4 +1,5 @@
 {{- $nvmRelease := (gitHubLatestRelease "nvm-sh/nvm").TagName | toString -}}
+{{- $resolverRelease := (gitHubLatestRelease "MrPointer/agent-model-resolver").TagName | toString -}}
 
 [".local/share/nvim/site/autoload/plug.vim"]
 type = "file"
@@ -45,3 +46,9 @@ refreshPeriod = "168h"
 type = "file"
 url = "https://raw.githubusercontent.com/nvm-sh/nvm/{{ $nvmRelease }}/bash_completion"
 refreshPeriod = "168h"
+
+[".local/bin/agent-model-resolver"]
+type = "archive-file"
+url = "https://github.com/MrPointer/agent-model-resolver/releases/download/{{ $resolverRelease }}/agent-model-resolver-{{ trimPrefix "v" $resolverRelease }}-{{ .chezmoi.os }}-{{ .chezmoi.arch }}.tar.gz"
+path = "agent-model-resolver"
+executable = true

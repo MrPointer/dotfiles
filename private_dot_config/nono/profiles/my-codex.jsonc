@@ -10,6 +10,7 @@
    "filesystem": {
       "read": [
          "$HOME/.local/bin",
+         "$XDG_CONFIG_HOME/agent-model-resolver", // User-level config for the subagent model resolver
          "$XDG_CONFIG_HOME/git"
       ],
       "read_file": [
