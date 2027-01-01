@@ -64,12 +64,22 @@
 
 ## Agent Size And Effort
 
-- When dispatching an agent, name a worker plus a `size` and an `effort`, never a model. Each worker has a default model.
+- For every agent you dispatch, choose a worker, a `size`, and an `effort`. Never choose the model yourself, and never
+  name one in a skill or a request.
 - `size` (`s | m | l | xl`) is the model class. Choose it by how much the worker must correctly infer that the request
   does not write down.
 - `effort` (`low | medium | high | xhigh | max`) is the reasoning depth. Choose it by how many steps the worker must
   reason through before acting.
 - Pick the lowest of each that is enough. When either would do, prefer a smaller size at higher effort over a larger size
   at lower effort.
-- If nothing in the environment resolves a size and effort to a model, the worker's default model runs. Report that the
-  requested size and effort were not applied, and never present the result as if they had been.
+- Before each dispatch, run `agent-model-resolver resolve --size <size> --effort <effort>` and use the first entry in
+  `options`. Report any `warnings`.
+  - Claude Code: pass its `dispatch` as `model` and its `effort` as `effort`.
+  - OpenCode: pass its `dispatch` as `model`. It already includes the effort.
+- This rule is the user's explicit request to set the model and effort on every dispatch.
+- If the provider fails (quota, rate limit, or outage), resolve again with `--exclude <dispatch>`, or with
+  `--exclude-provider <provider>` when the whole provider is down and the harness has others. Repeat all earlier
+  exclusions, start the work fresh, and report the switch. Never switch models because the work was done badly.
+- If no option is left (exit code 1), stop and ask the user. Do not change the size.
+- If the resolver is missing or fails (any other error), use the worker's default model. Report that the requested size
+  and effort were not applied.
