@@ -1,0 +1,16 @@
+version = 1
+
+[claude-code.sizes]
+s = [{ family = "haiku" }]
+m = [{ family = "sonnet" }]
+l = [{ family = "opus" }, { family = "sonnet" }]
+xl = [{ family = "fable" }, { family = "opus" }]
+
+[opencode.sizes]
+s = [{ family = "openai/gpt-luna" }]
+m = [{ family = "openai/gpt-terra" }]
+l = [{ family = "openai/gpt-sol" }, { family = "openai/gpt-terra" }]
+xl = [{ family = "openai/gpt-astra" }, { family = "openai/gpt-sol" }]
+
+[opencode.ignore]
+providers = ["opencode"]
