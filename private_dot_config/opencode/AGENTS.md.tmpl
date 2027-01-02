@@ -6,8 +6,10 @@
 
 ## Agent Dispatch
 
-- When code exploration should be delegated to a subagent, dispatch `semble-search` instead of the built-in `explore`
-  agent. Use `explore` only when `semble-search` is unavailable, unsuitable, or has already failed.
+- Dispatch `semble-search` before searching yourself when a question may need more than one search, such as how something
+  works or everywhere it is defined, configured, or invoked. Search directly only when one search should find a single
+  known target.
+- Use the built-in `explore` agent only when `semble-search` is unavailable, unsuitable, or has already failed.
 - When spawning search/exploration agents (`semble-search`, Explore, or similar), write prompts that describe what you
   need to know, not how to find it. State the question or goal; do not prescribe file paths, line numbers, or search
   commands. The agent has its own search strategy - over-specifying the approach overrides it and defeats the purpose of
