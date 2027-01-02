@@ -36,6 +36,9 @@
          "$XDG_CONFIG_HOME/gh/hosts.yml"
       ],
       "write_file": [],
+      "unix_socket_subtree": [
+         "$HOME/.cache/opencode/tmp" // OpenCode runs shell commands through a helper that listens on a socket here
+      ],
       "deny": [],
       "bypass_protection": [
          "$HOME/.ssh/id_ed25519.pub",
@@ -73,7 +76,12 @@
          "agent.tinyfish.ai"
       ]
    },
-   "environment": null,
+   "environment": {
+      "set_vars": {
+         // The default is /tmp, where nono blocks the connection and every shell command waits for the helper to time out
+         "OPENCODE_PTY_SOCKET_DIR": "$HOME/.cache/opencode/tmp"
+      }
+   },
    "workdir": {
       "access": "readwrite"
    }
